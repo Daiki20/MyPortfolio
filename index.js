@@ -265,5 +265,28 @@ if (voice) {
   });
 }
 
+// Case videos: play only while visible, show placeholder if a file is missing
+document.querySelectorAll('.case-media__video').forEach((video) => {
+  const screen = video.closest('.case-media__screen');
+  const empty = () => screen.classList.add('is-empty');
+  video.addEventListener('error', empty);
+  const source = video.querySelector('source');
+  if (source) source.addEventListener('error', empty);
+  const tryPlay = () => {
+    if (video.preload === 'none') { video.preload = 'auto'; video.load(); }
+    const p = video.play();
+    if (p && p.catch) p.catch(() => { if (video.networkState === 3 || video.error) empty(); });
+  };
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) tryPlay(); else video.pause();
+      });
+    }, { threshold: 0.25 }).observe(video);
+  } else {
+    tryPlay();
+  }
+});
+
 // Current year
 document.getElementById('year').textContent = new Date().getFullYear();
