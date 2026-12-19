@@ -1164,9 +1164,8 @@ ul, ol { list-style: none; }
 .lf-chip:hover span { border-color: var(--dark); }
 .lf-chip input:checked + span { background: var(--dark); border-color: var(--dark); color: var(--cream); }
 .lf-chip input:focus-visible + span { outline: 3px solid var(--coral); outline-offset: 2px; }
-.lf-chip--wa span::before, .lf-chip--tg span::before { content: ""; width: 10px; height: 10px; border-radius: 50%; }
-.lf-chip--wa span::before { background: #25D366; }
-.lf-chip--tg span::before { background: #2AABEE; }
+.lf-chip--wa span, .lf-chip--tg span { padding-left: 8px; }
+.lf-ico { width: 24px; height: 24px; flex-shrink: 0; }
 .lf-consent { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; cursor: pointer; }
 .lf-consent input { width: 20px; height: 20px; margin: 0; flex-shrink: 0; accent-color: var(--dark); }
 .lf-field.is-invalid input { border-color: var(--red); }
