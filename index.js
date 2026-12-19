@@ -32,175 +32,6 @@ if ('IntersectionObserver' in window) {
   revealItems.forEach((el) => el.classList.add('is-visible'));
 }
 
-// Price calculator
-const calc = document.getElementById('calc');
-
-if (calc) {
-  const PLATFORMS = {
-    direct: { name: 'Яндекс Директ', currency: 'rub', setup: 8000 },
-    tg: { name: 'Telegram Ads', currency: 'rub', setup: 6000 },
-  };
-  // Monthly management fee by ad budget; null = negotiable
-  const TIERS = {
-    rub: [[100000, 10000], [200000, 15000], [400000, 30000], [700000, 45000]],
-    usd: [[1000, 120], [2000, 180], [4000, 350], [7000, 500]],
-  };
-  const AUDIT_PRICE = 3000;
-
-  const money = (value, currency) => (currency === 'usd'
-    ? `$${value.toLocaleString('ru-RU')}`
-    : `${value.toLocaleString('ru-RU')} ₽`);
-
-  const budgetLabel = (value, max, currency) => (value >= max
-    ? `от ${money(max - (currency === 'usd' ? 100 : 10000), currency)}`
-    : money(value, currency));
-
-  const manageFee = (budget, currency) => {
-    const tier = TIERS[currency].find(([limit]) => budget <= limit);
-    return tier ? tier[1] : null;
-  };
-
-  const linesEl = calc.querySelector('.calc__lines');
-  const totalEl = calc.querySelector('.calc__total-value');
-  const totalLabelEl = calc.querySelector('.calc__total span');
-  const monthlyEl = calc.querySelector('.calc__monthly');
-  const ctaEl = calc.querySelector('.calc__cta');
-  const auditEl = calc.querySelector('[name="audit"]');
-
-  const sumText = (sums, negotiable) => {
-    const parts = [];
-    if (sums.rub) parts.push(money(sums.rub, 'rub'));
-    if (sums.usd) parts.push(money(sums.usd, 'usd'));
-    if (!parts.length) return negotiable ? 'договорная' : '0 ₽';
-    return parts.join(' + ') + (negotiable ? ' + договорная часть' : '');
-  };
-
-  const platformInputs = [...calc.querySelectorAll('[name="platform"]')];
-  let savedPlatforms = null;
-
-  const update = () => {
-    const service = calc.querySelector('[name="service"]:checked').value;
-    const auditOnly = service === 'audit';
-
-    // Audit is offered for Yandex Direct only
-    if (auditOnly && !savedPlatforms) {
-      savedPlatforms = platformInputs.filter((el) => el.checked).map((el) => el.value);
-      platformInputs.forEach((el) => { el.checked = el.value === 'direct'; });
-    } else if (!auditOnly && savedPlatforms) {
-      platformInputs.forEach((el) => { el.checked = savedPlatforms.includes(el.value); });
-      savedPlatforms = null;
-    }
-    platformInputs.forEach((el) => {
-      el.disabled = auditOnly && el.value !== 'direct';
-      el.closest('.calc-chip').classList.toggle('is-disabled', el.disabled);
-    });
-    if (auditOnly) platformInputs.find((el) => el.value === 'direct').checked = true;
-
-    const selected = platformInputs.filter((el) => el.checked).map((el) => el.value);
-    const withSetup = service === 'setup' || service === 'both';
-    const withManage = service === 'manage' || service === 'both';
-
-    calc.querySelector('[data-show="direct"]').hidden = auditOnly || !selected.includes('direct');
-    if (!selected.includes('direct')) auditEl.checked = false;
-    calc.querySelector('.calc__budgets').hidden = !withManage || !selected.length;
-
-    const lines = [];
-    const first = { rub: 0, usd: 0 };
-    const monthly = { rub: 0, usd: 0 };
-    let negotiable = false;
-    const summary = [];
-
-    calc.querySelectorAll('.calc__range').forEach((range) => {
-      const input = range.querySelector('input');
-      const id = range.dataset.platform;
-      const { currency } = PLATFORMS[id];
-      range.hidden = !selected.includes(id);
-      const fill = ((input.value - input.min) / (input.max - input.min)) * 100;
-      input.style.setProperty('--fill', `${fill}%`);
-      range.querySelector('output').textContent = budgetLabel(Number(input.value), Number(input.max), currency);
-    });
-
-    if (auditOnly) {
-      lines.push(['Аудит текущих кампаний Директа', money(AUDIT_PRICE, 'rub')]);
-      first.rub += AUDIT_PRICE;
-      summary.push('аудит рекламных кампаний Яндекс Директ');
-    }
-
-    (auditOnly ? [] : selected).forEach((id) => {
-      const platform = PLATFORMS[id];
-      const { currency } = platform;
-      const input = calc.querySelector(`.calc__range[data-platform="${id}"] input`);
-      const budget = Number(input.value);
-      const budgetText = budgetLabel(budget, Number(input.max), currency);
-      const parts = [];
-
-      if (withSetup) {
-        lines.push([`${platform.name}: настройка`, money(platform.setup, currency)]);
-        first[currency] += platform.setup;
-        parts.push('настройка');
-      }
-      if (withManage) {
-        const fee = manageFee(budget, currency);
-        if (fee === null) {
-          negotiable = true;
-          lines.push([`${platform.name}: ведение (бюджет ${budgetText})`, 'договорная']);
-        } else {
-          lines.push([`${platform.name}: ведение (бюджет ${budgetText})`, `${money(fee, currency)} / мес`]);
-          first[currency] += fee;
-          monthly[currency] += fee;
-        }
-        parts.push(`ведение, бюджет ${budgetText}/мес`);
-      }
-      summary.push(`${platform.name} — ${parts.join(' + ')}`);
-    });
-
-    if (!auditOnly && auditEl.checked) {
-      lines.push(['Аудит текущих кампаний Директа', money(AUDIT_PRICE, 'rub')]);
-      first.rub += AUDIT_PRICE;
-      summary.push('аудит Директа');
-    }
-
-    linesEl.innerHTML = '';
-    if (!selected.length) {
-      const li = document.createElement('li');
-      li.className = 'calc__empty';
-      li.textContent = 'Выберите хотя бы одну площадку';
-      linesEl.append(li);
-    }
-    lines.forEach(([label, value]) => {
-      const li = document.createElement('li');
-      const span = document.createElement('span');
-      const b = document.createElement('b');
-      span.textContent = label;
-      b.textContent = value;
-      li.append(span, b);
-      linesEl.append(li);
-    });
-
-    const totalText = sumText(first, negotiable);
-    totalEl.textContent = totalText;
-    totalLabelEl.textContent = withManage ? 'Первый месяц' : 'Итого';
-
-    const monthlyText = sumText(monthly, negotiable);
-    monthlyEl.innerHTML = '';
-    if (withManage && selected.length) {
-      monthlyEl.append('Дальше — ');
-      const b = document.createElement('b');
-      b.textContent = monthlyText;
-      monthlyEl.append(b, ' в месяц за ведение');
-    }
-
-    const message = selected.length
-      ? `Здравствуйте! Мой расчёт с сайта: ${summary.join('; ')}. ${withManage ? 'Первый месяц' : 'Итого'}: ${totalText}.`
-      : 'Здравствуйте! Хочу обсудить рекламу.';
-    ctaEl.href = `https://t.me/andrusha_pv?text=${encodeURIComponent(message)}`;
-  };
-
-  calc.addEventListener('input', update);
-  calc.addEventListener('change', update);
-  update();
-}
-
 // Voice message (Telegram-style player)
 const voice = document.getElementById('voice');
 
@@ -286,6 +117,73 @@ document.querySelectorAll('.case-media__video').forEach((video) => {
   } else {
     tryPlay();
   }
+});
+
+// Lead forms
+const goal = (name) => { try { if (window.ym) window.ym(113559406, 'reachGoal', name); } catch (e) { /* noop */ } };
+const leadSections = [...document.querySelectorAll('section.lead')];
+
+// Buttons "Обсудить": scroll to the nearest form below
+document.querySelectorAll('[data-lead]').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    if (!leadSections.length) return;
+    event.preventDefault();
+    const fromY = link.getBoundingClientRect().top + window.scrollY;
+    const target = leadSections.find((sec) => sec.offsetTop > fromY + 40) || leadSections[leadSections.length - 1];
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const box = target.querySelector('.lead-form');
+    box.classList.remove('is-flash'); void box.offsetWidth; box.classList.add('is-flash');
+    if (typeof nav !== 'undefined' && nav) { nav.classList.remove('is-open'); }
+  });
+});
+
+const formatPhone = (value) => {
+  let d = value.replace(/\D/g, '');
+  if (!d) return '';
+  if (d[0] === '8') d = `7${d.slice(1)}`;
+  if (d[0] !== '7') return `+${d.slice(0, 15)}`;
+  d = d.slice(0, 11);
+  let out = '+7';
+  if (d.length > 1) out += ` (${d.slice(1, 4)}`;
+  if (d.length >= 4) out += ')';
+  if (d.length > 4) out += ` ${d.slice(4, 7)}`;
+  if (d.length > 7) out += `-${d.slice(7, 9)}`;
+  if (d.length > 9) out += `-${d.slice(9, 11)}`;
+  return out;
+};
+
+document.querySelectorAll('.lead-form').forEach((form) => {
+  const phone = form.querySelector('[name="phone"]');
+  const error = form.querySelector('.lf-error');
+
+  phone.addEventListener('input', () => { phone.value = formatPhone(phone.value); });
+  form.addEventListener('input', () => {
+    form.querySelectorAll('.is-invalid').forEach((el) => el.classList.remove('is-invalid'));
+    error.hidden = true;
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const problems = [];
+    const mark = (selector) => form.querySelector(selector).closest('.lf-field, .lf-consent').classList.add('is-invalid');
+    if (!String(data.get('name') || '').trim()) { problems.push('имя'); mark('[name="name"]'); }
+    if (String(data.get('phone') || '').replace(/\D/g, '').length < 10) { problems.push('телефон'); mark('[name="phone"]'); }
+    if (!data.get('budget')) { problems.push('бюджет'); mark('[name="budget"]'); }
+    if (!data.get('messenger')) { problems.push('где вам написать'); mark('[name="messenger"]'); }
+    if (!data.get('consent')) { problems.push('согласие на обработку данных'); mark('[name="consent"]'); }
+    if (problems.length) {
+      error.textContent = `Заполните: ${problems.join(', ')}.`;
+      error.hidden = false;
+      return;
+    }
+
+    // TODO: отправка заявки (подключим позже вместе с воронкой)
+    goal('lead_form');
+    form.querySelector('[data-out="messenger"]').textContent = data.get('messenger');
+    form.querySelector('.lead-form__fields').hidden = true;
+    form.querySelector('.lead-form__success').hidden = false;
+  });
 });
 
 // Current year

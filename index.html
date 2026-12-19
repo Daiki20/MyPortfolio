@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Андрей — таргетолог | Яндекс Директ и Telegram Ads</title>
-  <meta name="description" content="Настройка и ведение рекламы в Яндекс Директ и Telegram Ads. Приведу заявки и клиентов в ваш бизнес. Пишите в Telegram @andrusha_pv.">
+  <meta name="description" content="Настройка и ведение рекламы в Яндекс Директ и Telegram Ads. Приведу заявки и клиентов в ваш бизнес. Оставьте заявку на сайте.">
   <meta property="og:title" content="Андрей — таргетолог">
   <meta property="og:description" content="Реклама, которая приводит клиентов: Яндекс Директ и Telegram Ads.">
   <meta property="og:type" content="website">
@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@800;900&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
 
   <!-- Yandex.Metrika counter -->
   <script type="text/javascript">
@@ -44,7 +44,7 @@
         <a href="#process">Как работаю</a>
         <a href="#faq">Вопросы</a>
       </nav>
-      <a href="https://t.me/andrusha_pv" class="btn btn--dark header__cta" target="_blank" rel="noopener">Написать</a>
+      <a href="#lead-1" class="btn btn--dark header__cta" data-lead>Оставить заявку</a>
       <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
     </div>
   </header>
@@ -82,8 +82,8 @@
           <p><strong>Беру небольшую плату за свою работу</strong> — больше вашего бюджета уходит в рекламу, а не на оплату подрядчика.</p>
         </div>
         <div class="hero__actions reveal">
-          <a href="https://t.me/andrusha_pv" class="btn btn--lime btn--lg" target="_blank" rel="noopener">Обсудить проект в Telegram</a>
-          <a href="#services" class="btn btn--ghost btn--lg">Смотреть услуги</a>
+          <a href="#lead-1" class="btn btn--lime btn--lg" data-lead>Обсудить проект</a>
+          <a href="#cases" class="btn btn--ghost btn--lg">Смотреть кейсы</a>
         </div>
         <ul class="hero__chips reveal">
           <li class="chip chip--yellow">Яндекс Директ</li>
@@ -223,6 +223,64 @@
       </div>
     </section>
 
+    <!-- LEAD FORM 1 -->
+    <section class="lead" id="lead-1">
+      <div class="container">
+        <div class="lead__box">
+          <div class="lead__info reveal">
+            <p class="lead__eyebrow">Заявка</p>
+            <h2 class="lead__title">Хотите такие же цифры?</h2>
+            <p class="lead__text">Оставьте заявку: я напишу вам в мессенджер, задам пару вопросов о бизнесе и назову цену и срок запуска.</p>
+            <ul class="lead__points">
+              <li>Бесплатно и ни к чему не обязывает</li>
+              <li>Рекламный кабинет и данные остаются у вас</li>
+            </ul>
+          </div>
+          <form class="lead-form reveal" novalidate>
+            <div class="lead-form__fields">
+              <div class="lead-form__row">
+                <label class="lf-field">
+                  <span class="lf-label">Имя</span>
+                  <input type="text" name="name" autocomplete="name" placeholder="Как к вам обращаться" required>
+                </label>
+                <label class="lf-field">
+                  <span class="lf-label">Телефон</span>
+                  <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 (900) 000-00-00" required>
+                </label>
+              </div>
+              <fieldset class="lf-field">
+                <legend class="lf-label">Планируемый рекламный бюджет в месяц</legend>
+                <div class="lf-chips">
+                  <label class="lf-chip"><input type="radio" name="budget" value="до 30 000 ₽"><span>до 30 000 ₽</span></label>
+                  <label class="lf-chip"><input type="radio" name="budget" value="30–100 тыс. ₽"><span>30–100 тыс. ₽</span></label>
+                  <label class="lf-chip"><input type="radio" name="budget" value="100–300 тыс. ₽"><span>100–300 тыс. ₽</span></label>
+                  <label class="lf-chip"><input type="radio" name="budget" value="больше 300 тыс. ₽"><span>больше 300 тыс. ₽</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="lf-field">
+                <legend class="lf-label">Где вам написать?</legend>
+                <div class="lf-chips">
+                  <label class="lf-chip lf-chip--wa"><input type="radio" name="messenger" value="WhatsApp"><span>WhatsApp</span></label>
+                  <label class="lf-chip lf-chip--tg"><input type="radio" name="messenger" value="Telegram"><span>Telegram</span></label>
+                </div>
+              </fieldset>
+              <label class="lf-consent">
+                <input type="checkbox" name="consent" required>
+                <span>Соглашаюсь на обработку персональных данных</span>
+              </label>
+              <p class="lf-error" hidden></p>
+              <button type="submit" class="btn btn--lime btn--lg lead-form__submit">Отправить заявку <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="lead-form__success" hidden>
+              <span class="lead-form__check" aria-hidden="true">✓</span>
+              <h3>Заявка отправлена</h3>
+              <p>Спасибо! Напишу вам в <b data-out="messenger">мессенджер</b> в ближайшее время, задам пару вопросов и назову цену и срок.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
     <!-- SERVICES -->
     <section class="section section--cream" id="services">
       <div class="container">
@@ -308,7 +366,7 @@
               <li>Проверка посадочной страницы перед запуском</li>
             </ul>
             <p class="plan__term">Срок: <b>3–5 рабочих дней</b></p>
-            <a href="https://t.me/andrusha_pv" class="btn btn--dark btn--lg plan__btn" target="_blank" rel="noopener">Обсудить задачу</a>
+            <a href="#lead-2" class="btn btn--dark btn--lg plan__btn" data-lead>Обсудить задачу</a>
           </article>
 
           <article class="plan plan--dark reveal">
@@ -322,14 +380,72 @@
               <li>Перенос бюджета в то, что приносит заявки</li>
               <li>Отчёт каждую неделю: расход, заявки, цена заявки</li>
             </ul>
-            <p class="plan__term">На связи в Telegram</p>
-            <a href="https://t.me/andrusha_pv" class="btn btn--lime btn--lg plan__btn" target="_blank" rel="noopener">Обсудить задачу</a>
+            <p class="plan__term">Связь в WhatsApp или Telegram</p>
+            <a href="#lead-2" class="btn btn--lime btn--lg plan__btn" data-lead>Обсудить задачу</a>
           </article>
         </div>
 
         <div class="price-terms">
           <div class="price-term reveal"><b>Бюджет отдельно</b>Рекламный бюджет оплачивается напрямую площадке и не входит в стоимость моей работы.</div>
           <div class="price-term reveal"><b>Кабинет ваш</b>Кампании создаются в вашем аккаунте, все данные и история остаются у вас.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEAD FORM 2 -->
+    <section class="lead" id="lead-2">
+      <div class="container">
+        <div class="lead__box">
+          <div class="lead__info reveal">
+            <p class="lead__eyebrow">Заявка</p>
+            <h2 class="lead__title">Посчитаю стоимость под вашу задачу</h2>
+            <p class="lead__text">Цена зависит от ниши и объёма работы. Оставьте заявку, и я назову точную стоимость настройки и ведения.</p>
+            <ul class="lead__points">
+              <li>Бесплатно и ни к чему не обязывает</li>
+              <li>Рекламный кабинет и данные остаются у вас</li>
+            </ul>
+          </div>
+          <form class="lead-form reveal" novalidate>
+            <div class="lead-form__fields">
+              <div class="lead-form__row">
+                <label class="lf-field">
+                  <span class="lf-label">Имя</span>
+                  <input type="text" name="name" autocomplete="name" placeholder="Как к вам обращаться" required>
+                </label>
+                <label class="lf-field">
+                  <span class="lf-label">Телефон</span>
+                  <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 (900) 000-00-00" required>
+                </label>
+              </div>
+              <fieldset class="lf-field">
+                <legend class="lf-label">Планируемый рекламный бюджет в месяц</legend>
+                <div class="lf-chips">
+                  <label class="lf-chip"><input type="radio" name="budget" value="до 30 000 ₽"><span>до 30 000 ₽</span></label>
+                  <label class="lf-chip"><input type="radio" name="budget" value="30–100 тыс. ₽"><span>30–100 тыс. ₽</span></label>
+                  <label class="lf-chip"><input type="radio" name="budget" value="100–300 тыс. ₽"><span>100–300 тыс. ₽</span></label>
+                  <label class="lf-chip"><input type="radio" name="budget" value="больше 300 тыс. ₽"><span>больше 300 тыс. ₽</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="lf-field">
+                <legend class="lf-label">Где вам написать?</legend>
+                <div class="lf-chips">
+                  <label class="lf-chip lf-chip--wa"><input type="radio" name="messenger" value="WhatsApp"><span>WhatsApp</span></label>
+                  <label class="lf-chip lf-chip--tg"><input type="radio" name="messenger" value="Telegram"><span>Telegram</span></label>
+                </div>
+              </fieldset>
+              <label class="lf-consent">
+                <input type="checkbox" name="consent" required>
+                <span>Соглашаюсь на обработку персональных данных</span>
+              </label>
+              <p class="lf-error" hidden></p>
+              <button type="submit" class="btn btn--lime btn--lg lead-form__submit">Отправить заявку <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="lead-form__success" hidden>
+              <span class="lead-form__check" aria-hidden="true">✓</span>
+              <h3>Заявка отправлена</h3>
+              <p>Спасибо! Напишу вам в <b data-out="messenger">мессенджер</b> в ближайшее время, задам пару вопросов и назову цену и срок.</p>
+            </div>
+          </form>
         </div>
       </div>
     </section>
@@ -355,8 +471,8 @@
             <p>Регулярно показываю, сколько потрачено, сколько пришло заявок и что я меняю дальше.</p>
           </div>
           <div class="why__item reveal">
-            <h3>Связь в Telegram</h3>
-            <p>Без бюрократии и долгих созвонов. Пишите — отвечаю быстро и по делу.</p>
+            <h3>Связь в мессенджере</h3>
+            <p>Без бюрократии и долгих созвонов: общаемся в WhatsApp или Telegram, как вам удобнее.</p>
           </div>
           <div class="why__item reveal">
             <h3>Тестирую гипотезы</h3>
@@ -373,7 +489,7 @@
         <ol class="steps">
           <li class="step reveal">
             <span class="step__num">1</span>
-            <div><h3>Знакомство</h3><p>Обсуждаем бизнес, продукт, цели и бюджет. Пишите в Telegram — это бесплатно.</p></div>
+            <div><h3>Знакомство</h3><p>Обсуждаем бизнес, продукт, цели и бюджет. Оставьте заявку, это бесплатно.</p></div>
           </li>
           <li class="step reveal">
             <span class="step__num">2</span>
@@ -424,13 +540,60 @@
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="cta" id="contacts">
+    <!-- LEAD FORM 3 -->
+    <section class="lead lead--lime" id="lead-3">
       <div class="container">
-        <div class="cta__box reveal">
-          <h2 class="cta__title">Обсудим<br>ваш проект?</h2>
-          <p class="cta__text">Напишите в Telegram: расскажите о бизнесе и задаче, а я предложу, как привлечь клиентов из рекламы.</p>
-          <a href="https://t.me/andrusha_pv" class="btn btn--dark btn--lg" target="_blank" rel="noopener">Написать @andrusha_pv</a>
+        <div class="lead__box">
+          <div class="lead__info reveal">
+            <p class="lead__eyebrow">Заявка</p>
+            <h2 class="lead__title">Обсудим ваш проект?</h2>
+            <p class="lead__text">Расскажите о задаче в мессенджере, а я предложу, как привлечь клиентов из Яндекс Директа или Telegram Ads.</p>
+            <ul class="lead__points">
+              <li>Бесплатно и ни к чему не обязывает</li>
+              <li>Рекламный кабинет и данные остаются у вас</li>
+            </ul>
+          </div>
+          <form class="lead-form reveal" novalidate>
+            <div class="lead-form__fields">
+              <div class="lead-form__row">
+                <label class="lf-field">
+                  <span class="lf-label">Имя</span>
+                  <input type="text" name="name" autocomplete="name" placeholder="Как к вам обращаться" required>
+                </label>
+                <label class="lf-field">
+                  <span class="lf-label">Телефон</span>
+                  <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 (900) 000-00-00" required>
+                </label>
+              </div>
+              <fieldset class="lf-field">
+                <legend class="lf-label">Планируемый рекламный бюджет в месяц</legend>
+                <div class="lf-chips">
+                  <label class="lf-chip"><input type="radio" name="budget" value="до 30 000 ₽"><span>до 30 000 ₽</span></label>
+                  <label class="lf-chip"><input type="radio" name="budget" value="30–100 тыс. ₽"><span>30–100 тыс. ₽</span></label>
+                  <label class="lf-chip"><input type="radio" name="budget" value="100–300 тыс. ₽"><span>100–300 тыс. ₽</span></label>
+                  <label class="lf-chip"><input type="radio" name="budget" value="больше 300 тыс. ₽"><span>больше 300 тыс. ₽</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="lf-field">
+                <legend class="lf-label">Где вам написать?</legend>
+                <div class="lf-chips">
+                  <label class="lf-chip lf-chip--wa"><input type="radio" name="messenger" value="WhatsApp"><span>WhatsApp</span></label>
+                  <label class="lf-chip lf-chip--tg"><input type="radio" name="messenger" value="Telegram"><span>Telegram</span></label>
+                </div>
+              </fieldset>
+              <label class="lf-consent">
+                <input type="checkbox" name="consent" required>
+                <span>Соглашаюсь на обработку персональных данных</span>
+              </label>
+              <p class="lf-error" hidden></p>
+              <button type="submit" class="btn btn--lime btn--lg lead-form__submit">Отправить заявку <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="lead-form__success" hidden>
+              <span class="lead-form__check" aria-hidden="true">✓</span>
+              <h3>Заявка отправлена</h3>
+              <p>Спасибо! Напишу вам в <b data-out="messenger">мессенджер</b> в ближайшее время, задам пару вопросов и назову цену и срок.</p>
+            </div>
+          </form>
         </div>
       </div>
     </section>
@@ -446,12 +609,11 @@
         </a>
       </div>
       <div class="footer__right">
-        <a href="https://t.me/andrusha_pv" target="_blank" rel="noopener">Telegram: @andrusha_pv</a>
         <span>© <span id="year">2026</span> Андрей</span>
       </div>
     </div>
   </footer>
 
-  <script src="index.js?v=10"></script>
+  <script src="index.js?v=12"></script>
 </body>
 </html>
