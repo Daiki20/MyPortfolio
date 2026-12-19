@@ -745,6 +745,8 @@ ul, ol { list-style: none; }
 .hero__actions, .hero__chips { justify-content: flex-start; }
 
 .hero__media { position: relative; margin: 0; }
+.hero__media[hidden] { display: none; }
+.hero__grid:has(> .hero__media[hidden]) { grid-template-columns: 1fr; }
 .hero__media img {
   display: block; width: 100%; height: auto;
   aspect-ratio: 4 / 5; object-fit: cover;
