@@ -1216,3 +1216,7 @@ ul, ol { list-style: none; }
 .legal__back { margin-top: 32px; }
 .lf-consent a { text-decoration: underline; text-underline-offset: 2px; }
 .lf-consent a:hover { color: var(--red); }
+
+.lf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.lead-form { position: relative; }
+.lead-form__submit.is-loading { opacity: .6; pointer-events: none; }
