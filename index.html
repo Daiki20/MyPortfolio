@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Андрей — таргетолог | Яндекс Директ, Telegram Ads, Facebook Ads</title>
-  <meta name="description" content="Настройка и ведение рекламы в Яндекс Директ, Telegram Ads и Facebook Ads. Приведу заявки и клиентов в ваш бизнес. Пишите в Telegram @andrusha_pv.">
+  <title>Андрей — таргетолог | Яндекс Директ и Telegram Ads</title>
+  <meta name="description" content="Настройка и ведение рекламы в Яндекс Директ и Telegram Ads. Приведу заявки и клиентов в ваш бизнес. Пишите в Telegram @andrusha_pv.">
   <meta property="og:title" content="Андрей — таргетолог">
-  <meta property="og:description" content="Реклама, которая приводит клиентов: Яндекс Директ, Telegram Ads, Facebook Ads.">
+  <meta property="og:description" content="Реклама, которая приводит клиентов: Яндекс Директ и Telegram Ads.">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23250404'/><circle cx='50' cy='50' r='30' fill='%23CEF05E'/><circle cx='50' cy='50' r='12' fill='%23250404'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@800;900&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 
   <!-- Yandex.Metrika counter -->
   <script type="text/javascript">
@@ -57,7 +57,26 @@
         <div class="hero__content">
         <p class="hero__eyebrow reveal">Андрей · настройка и ведение рекламы</p>
         <h1 class="hero__title reveal">Приведу <span class="accent-lime">заявки</span> из&nbsp;Яндекса и&nbsp;Telegram</h1>
-        <p class="hero__lead reveal">Запускаю и веду рекламу в Яндекс Директ, Telegram Ads и Facebook Ads. Без слитого бюджета: считаю стоимость заявки и прозрачно показываю, куда уходит каждый рубль.</p>
+        <div class="voice reveal" id="voice" hidden>
+          <p class="voice__hint">Послушайте моё голосовое: за минуту расскажу, чем помогу</p>
+          <div class="voice__bubble">
+            <img class="voice__avatar" src="img/andrey.jpg" alt="" width="56" height="56">
+            <button class="voice__play" type="button" aria-label="Слушать голосовое сообщение">
+              <svg class="voice__icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+              <svg class="voice__icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>
+            </button>
+            <div class="voice__body">
+              <div class="voice__wave" aria-hidden="true"></div>
+              <div class="voice__meta">
+                <span class="voice__time">0:00</span>
+                <span class="voice__unread" aria-hidden="true"></span>
+                <button class="voice__speed" type="button" aria-label="Скорость воспроизведения">1x</button>
+              </div>
+            </div>
+          </div>
+          <audio src="audio/voice.mp3" preload="metadata"></audio>
+        </div>
+        <p class="hero__lead reveal">Запускаю и веду рекламу в Яндекс Директ и Telegram Ads. Без слитого бюджета: считаю стоимость заявки и прозрачно показываю, куда уходит каждый рубль.</p>
         <div class="hero__offer reveal">
           <span class="hero__offer-icon" aria-hidden="true">₽</span>
           <p><strong>Беру небольшую плату за свою работу</strong> — больше вашего бюджета уходит в рекламу, а не на оплату подрядчика.</p>
@@ -69,7 +88,6 @@
         <ul class="hero__chips reveal">
           <li class="chip chip--yellow">Яндекс Директ</li>
           <li class="chip chip--blue">Telegram Ads</li>
-          <li class="chip chip--coral">Facebook Ads*</li>
         </ul>
         </div>
         <figure class="hero__media reveal">
@@ -92,7 +110,7 @@
     <section class="section section--cream" id="services">
       <div class="container">
         <h2 class="section__title reveal">Услуги</h2>
-        <p class="section__lead reveal">Работаю с тремя ключевыми рекламными площадками и подбираю ту, где ваши клиенты действительно есть.</p>
+        <p class="section__lead reveal">Работаю с двумя площадками: Яндекс Директ ловит тех, кто уже ищет ваш товар, а Telegram Ads приводит аудиторию из тематических каналов.</p>
 
         <div class="services">
           <article class="service service--yellow reveal">
@@ -141,28 +159,6 @@
             </div>
           </article>
 
-          <article class="service service--lime reveal">
-            <div class="service__top">
-              <span class="service__num">03</span>
-              <h3 class="service__title">Facebook Ads*</h3>
-            </div>
-            <p class="service__desc">Таргетированная реклама в Facebook и Instagram* для зарубежных рынков и проектов вне РФ.</p>
-            <ul class="service__list">
-              <li>Настройка пикселя и событий</li>
-              <li>Сегментация аудиторий</li>
-              <li>Тесты креативов и офферов</li>
-              <li>Look-alike и ретаргетинг</li>
-              <li>Отчёты по результатам</li>
-            </ul>
-            <div class="service__budget">
-              <span class="service__budget-label">Рекомендуемый рекламный бюджет</span>
-              <span class="service__budget-value">от 300 $ <small>/ тест</small></span>
-            </div>
-            <div class="service__foot">
-              <a href="#prices" class="service__price">Настройка — 90 $<span>Все цены →</span></a>
-              <a href="https://t.me/andrusha_pv" class="btn btn--dark" target="_blank" rel="noopener">Обсудить</a>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -219,21 +215,6 @@
             </div>
           </article>
 
-          <article class="price-card price-card--lime reveal">
-            <div class="price-card__head"><h3 class="price-card__title">Facebook / Instagram Ads*</h3><span class="price-card__num">03</span></div>
-            <div class="price-rows">
-              <div class="price-row"><div><h4>Настройка</h4><p>Pixel, события, аудитории, рекламные кампании, 3–5 креативов, запуск</p></div><span class="price-row__value">90 $</span></div>
-              <div class="price-row"><div><h4>Ведение</h4><p>Оптимизация, тестирование аудиторий и креативов, масштабирование, отчётность</p></div><span class="price-row__value">от 120 $ <small>/ мес</small></span></div>
-            </div>
-            <p class="tiers__label">Стоимость ведения в зависимости от рекламного бюджета в месяц:</p>
-            <div class="tiers">
-              <div class="tier"><span class="tier__budget">до $1 000</span><span class="tier__fee">$120</span></div>
-              <div class="tier"><span class="tier__budget">$1 000–2 000</span><span class="tier__fee">$180</span></div>
-              <div class="tier"><span class="tier__budget">$2 000–4 000</span><span class="tier__fee">$350</span></div>
-              <div class="tier"><span class="tier__budget">$4 000–7 000</span><span class="tier__fee">$500</span></div>
-              <div class="tier tier--custom"><span class="tier__budget">от $7 000</span><span class="tier__fee">договорная</span></div>
-            </div>
-          </article>
         </div>
 
         <div class="calc reveal" id="calc">
@@ -246,7 +227,6 @@
               <div class="calc__chips">
                 <label class="calc-chip calc-chip--yellow"><input type="checkbox" name="platform" value="direct" checked><span>Яндекс Директ</span></label>
                 <label class="calc-chip calc-chip--blue"><input type="checkbox" name="platform" value="tg"><span>Telegram Ads</span></label>
-                <label class="calc-chip calc-chip--lime"><input type="checkbox" name="platform" value="fb"><span>Facebook Ads*</span></label>
               </div>
             </fieldset>
 
@@ -270,10 +250,6 @@
               <div class="calc__range" data-platform="tg">
                 <div class="calc__range-head"><span>Telegram Ads</span><output>50 000 ₽</output></div>
                 <input type="range" min="10000" max="710000" step="10000" value="50000" aria-label="Бюджет Telegram Ads в месяц">
-              </div>
-              <div class="calc__range" data-platform="fb">
-                <div class="calc__range-head"><span>Facebook Ads*</span><output>$500</output></div>
-                <input type="range" min="300" max="7100" step="100" value="500" aria-label="Бюджет Facebook Ads в месяц">
               </div>
             </fieldset>
           </div>
@@ -300,8 +276,8 @@
 
     <div class="marquee marquee--alt" aria-hidden="true">
       <div class="marquee__track">
-        <span>Яндекс Директ</span><i></i><span>Telegram Ads</span><i></i><span>Facebook Ads</span><i></i><span>Доступные цены</span><i></i>
-        <span>Яндекс Директ</span><i></i><span>Telegram Ads</span><i></i><span>Facebook Ads</span><i></i><span>Доступные цены</span><i></i>
+        <span>Яндекс Директ</span><i></i><span>Telegram Ads</span><i></i><span>Доступные цены</span><i></i><span>Заявки, а не клики</span><i></i>
+        <span>Яндекс Директ</span><i></i><span>Telegram Ads</span><i></i><span>Доступные цены</span><i></i><span>Заявки, а не клики</span><i></i>
       </div>
     </div>
 
@@ -470,59 +446,6 @@
           </div>
           </details>
         </article>
-
-        <article class="case-full reveal">
-          <div class="case-full__head">
-            <span class="case__tag case__tag--coral">Facebook Ads*</span>
-            <span class="case-full__meta">30 дней · настройка и оптимизация</span>
-          </div>
-          <h3 class="case-full__title">Бразильская<br>аналитическая<br>платформа</h3>
-
-          <div class="case-full__stats">
-            <div class="stat stat--yellow">
-              <span class="stat__value">600</span>
-              <span class="stat__label">регистраций на платформе</span>
-            </div>
-            <div class="stat stat--lime">
-              <span class="stat__value">1,33 $</span>
-              <span class="stat__label">цена регистрации</span>
-            </div>
-            <div class="stat stat--blue">
-              <span class="stat__value">9</span>
-              <span class="stat__label">креативов в тестах</span>
-            </div>
-            <div class="stat stat--cream">
-              <span class="stat__value">800 $</span>
-              <span class="stat__label">рекламный бюджет</span>
-            </div>
-          </div>
-
-          <details class="case-full__more">
-            <summary class="case-full__toggle">
-              <span class="case-full__toggle-open">Подробнее о кейсе</span>
-              <span class="case-full__toggle-close">Свернуть</span>
-            </summary>
-          <div class="case-full__body">
-            <div>
-              <h4>Задача</h4>
-              <p>Настроить рекламу бразильской аналитической платформы в Facebook*, снизить цену клика и вывести кампании из фазы обучения, чтобы алгоритм стабильно приводил регистрации.</p>
-              <h4>Особенность</h4>
-              <p>Алгоритму Facebook* нужно набрать достаточно целевых действий, чтобы выйти из обучения. Если событие настроено неверно или конверсий мало, реклама застревает в обучении и дорожает. Поэтому основа всего — правильная аналитика с первого дня.</p>
-            </div>
-            <div>
-              <h4>Что сделано</h4>
-              <ul class="case-full__list">
-                <li>Настроил пиксель и целевые действия на сайте</li>
-                <li>Подготовил и протестировал 9 креативов</li>
-                <li>Оптимизировал цену клика и конверсию в регистрацию</li>
-                <li>Провёл кампании через фазу обучения Facebook*</li>
-              </ul>
-              <h4>Результат</h4>
-              <p>За 30 дней — 600 регистраций при бюджете 800 $. Средняя цена регистрации — 1,33 $.</p>
-            </div>
-          </div>
-          </details>
-        </article>
       </div>
     </section>
 
@@ -533,11 +456,11 @@
         <div class="faq">
           <details class="faq__item reveal">
             <summary>Какой рекламный бюджет нужен для старта?</summary>
-            <p>Рекомендую стартовать с таких сумм: Яндекс Директ — от 10 000 ₽ на тест, Telegram Ads — от 10 000 ₽ на тест, Facebook Ads* — от 300 $ на тест. Это деньги, которые идут напрямую площадке за показы рекламы, оплата моей работы считается отдельно. Точную сумму подберём под вашу нишу и цели.</p>
+            <p>Рекомендую стартовать с таких сумм: Яндекс Директ и Telegram Ads — от 10 000 ₽ на тест. Это деньги, которые идут напрямую площадке за показы рекламы, оплата моей работы считается отдельно. Точную сумму подберём под вашу нишу и цели.</p>
           </details>
           <details class="faq__item reveal">
             <summary>Какую площадку выбрать?</summary>
-            <p>Яндекс Директ подходит, когда ваш товар или услугу уже ищут. Telegram Ads — для продвижения каналов, ботов и онлайн-продуктов. Facebook Ads — для зарубежных рынков. Помогу выбрать на первой консультации.</p>
+            <p>Яндекс Директ подходит, когда ваш товар или услугу уже ищут. Telegram Ads — для продвижения каналов, ботов и онлайн-продуктов. Помогу выбрать на первой консультации.</p>
           </details>
           <details class="faq__item reveal">
             <summary>Когда будут первые заявки?</summary>
@@ -575,7 +498,6 @@
           <span class="logo__mark" aria-hidden="true"></span>
           <span class="logo__text">Андрей<small>таргетолог</small></span>
         </a>
-        <p class="footer__note">* Meta Platforms Inc. (Facebook, Instagram) признана экстремистской организацией, её деятельность запрещена на территории РФ.</p>
       </div>
       <div class="footer__right">
         <a href="https://t.me/andrusha_pv" target="_blank" rel="noopener">Telegram: @andrusha_pv</a>
@@ -584,6 +506,6 @@
     </div>
   </footer>
 
-  <script src="index.js?v=6"></script>
+  <script src="index.js?v=8"></script>
 </body>
 </html>
