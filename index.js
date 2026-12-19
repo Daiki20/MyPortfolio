@@ -39,7 +39,6 @@ if (calc) {
   const PLATFORMS = {
     direct: { name: 'Яндекс Директ', currency: 'rub', setup: 8000 },
     tg: { name: 'Telegram Ads', currency: 'rub', setup: 6000 },
-    fb: { name: 'Facebook Ads', currency: 'usd', setup: 90 },
   };
   // Monthly management fee by ad budget; null = negotiable
   const TIERS = {
@@ -200,6 +199,70 @@ if (calc) {
   calc.addEventListener('input', update);
   calc.addEventListener('change', update);
   update();
+}
+
+// Voice message (Telegram-style player)
+const voice = document.getElementById('voice');
+
+if (voice) {
+  const audio = voice.querySelector('audio');
+  const playBtn = voice.querySelector('.voice__play');
+  const wave = voice.querySelector('.voice__wave');
+  const timeEl = voice.querySelector('.voice__time');
+  const speedBtn = voice.querySelector('.voice__speed');
+  const BARS = 42;
+  let seed = 7;
+  const rand = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+  for (let i = 0; i < BARS; i += 1) {
+    const bar = document.createElement('i');
+    const h = 18 + Math.round(rand() * 70 * (0.55 + 0.45 * Math.sin((i / BARS) * Math.PI)));
+    bar.style.setProperty('--h', `${Math.min(h, 100)}%`);
+    wave.append(bar);
+  }
+  const bars = [...wave.children];
+  const fmt = (sec) => {
+    const s = Math.max(0, Math.round(sec || 0));
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  };
+  const paint = () => {
+    const p = audio.duration ? audio.currentTime / audio.duration : 0;
+    const n = Math.round(p * BARS);
+    bars.forEach((bar, i) => bar.classList.toggle('is-played', i < n));
+    timeEl.textContent = voice.classList.contains('is-started') ? fmt(audio.currentTime) : fmt(audio.duration);
+  };
+
+  audio.addEventListener('loadedmetadata', () => { voice.hidden = false; paint(); });
+  audio.addEventListener('error', () => { voice.hidden = true; });
+  audio.addEventListener('timeupdate', paint);
+  audio.addEventListener('play', () => voice.classList.add('is-playing', 'is-started'));
+  audio.addEventListener('pause', () => voice.classList.remove('is-playing'));
+  audio.addEventListener('ended', () => { audio.currentTime = 0; paint(); });
+
+  playBtn.addEventListener('click', () => {
+    if (audio.paused) {
+      if (!voice.classList.contains('is-started')) {
+        try { if (window.ym) window.ym(113559406, 'reachGoal', 'voice_play'); } catch (e) { /* noop */ }
+      }
+      audio.play();
+    } else {
+      audio.pause();
+    }
+  });
+
+  wave.addEventListener('click', (event) => {
+    if (!audio.duration) return;
+    const rect = wave.getBoundingClientRect();
+    audio.currentTime = ((event.clientX - rect.left) / rect.width) * audio.duration;
+    voice.classList.add('is-started');
+    if (audio.paused) audio.play();
+  });
+
+  const speeds = [1, 1.5, 2];
+  speedBtn.addEventListener('click', () => {
+    const next = speeds[(speeds.indexOf(audio.playbackRate) + 1) % speeds.length];
+    audio.playbackRate = next;
+    speedBtn.textContent = `${next}x`;
+  });
 }
 
 // Current year
