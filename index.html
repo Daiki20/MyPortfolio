@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@800;900&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 
   <!-- Yandex.Metrika counter -->
   <script type="text/javascript">
@@ -37,11 +37,11 @@
         <span class="logo__text">Андрей<small>таргетолог</small></span>
       </a>
       <nav class="nav" id="nav">
+        <a href="#cases">Кейсы</a>
         <a href="#services">Услуги</a>
         <a href="#prices">Цены</a>
         <a href="#why">Почему я</a>
         <a href="#process">Как работаю</a>
-        <a href="#cases">Кейсы</a>
         <a href="#faq">Вопросы</a>
       </nav>
       <a href="https://t.me/andrusha_pv" class="btn btn--dark header__cta" target="_blank" rel="noopener">Написать</a>
@@ -106,61 +106,126 @@
       </div>
     </div>
 
+    <!-- CASES -->
+    <section class="section section--dark" id="cases">
+      <div class="container">
+        <h2 class="section__title reveal">Кейсы</h2>
+        <p class="section__lead reveal">Реальные запуски: сайт или канал клиента, задача, что сделано и цифры из рекламного кабинета.</p>
+        <div class="case-cards">
+        <article class="case-card">
+          <div class="case-media reveal">
+            <div class="case-media__bar"><i></i><i></i><i></i><span>madevelop.com</span></div>
+            <div class="case-media__screen" data-domain="madevelop.com">
+              <video class="case-media__video" src="cases/madevelop.mp4" poster="cases/madevelop.jpg" muted loop playsinline preload="none" aria-label="Прокрутка сайта madevelop.com"></video>
+            </div>
+          </div>
+          <div class="case-card__info reveal">
+            <div class="case-card__head"><span class="case__tag case__tag--yellow">Яндекс Директ</span><span class="case-card__meta">Сайт веб-разработчика</span></div>
+            <h3 class="case-card__title">30 заявок в первый месяц для веб-разработчика</h3>
+            <div class="case-card__stats">
+              <div class="stat stat--yellow"><span class="stat__value">600 ₽</span><span class="stat__label">стоимость заявки</span></div>
+              <div class="stat stat--lime"><span class="stat__value">30</span><span class="stat__label">заявок за первый месяц</span></div>
+              <div class="stat stat--blue"><span class="stat__value">400 000 ₽+</span><span class="stat__label">заработал клиент при бюджете 60 000 ₽</span></div>
+            </div>
+            <div class="case-card__cols">
+              <div>
+                <h4>Задача</h4>
+                <p>Разработчику нужны были заказы на создание сайтов. Важно было получать заявки по цене, при которой реклама окупается с первых заказов.</p>
+              </div>
+              <div>
+                <h4>Что сделал</h4>
+                <ul class="case-card__list">
+                  <li>Настроил цели в Яндекс Метрике на каждую заявку</li>
+                  <li>Собрал ключевые фразы по услугам разработки и минус-фразы</li>
+                  <li>Запустил поисковые кампании по ключевым запросам</li>
+                  <li>Написал объявления под каждую группу услуг</li>
+                  <li>Каждую неделю чистил запросы и правил ставки</li>
+                </ul>
+              </div>
+            </div>
+            <div class="case-card__foot"><span>Каждый рубль рекламы вернул больше 6 ₽</span><a class="case-card__link" href="https://madevelop.com" target="_blank" rel="noopener">Открыть сайт ↗</a></div>
+          </div>
+        </article>
+        <article class="case-card">
+          <div class="case-media reveal">
+            <div class="case-media__bar"><i></i><i></i><i></i><span>valorix.ru</span></div>
+            <div class="case-media__screen" data-domain="valorix.ru">
+              <video class="case-media__video" src="cases/valorix.mp4" poster="cases/valorix.jpg" muted loop playsinline preload="none" aria-label="Прокрутка сайта valorix.ru"></video>
+            </div>
+          </div>
+          <div class="case-card__info reveal">
+            <div class="case-card__head"><span class="case__tag case__tag--yellow">Яндекс Директ</span><span class="case-card__meta">Платформа ИИ-анализа спортивных матчей</span></div>
+            <h3 class="case-card__title">500+ регистраций в месяц по 60 ₽</h3>
+            <div class="case-card__stats">
+              <div class="stat stat--yellow"><span class="stat__value">60 ₽</span><span class="stat__label">цена регистрации</span></div>
+              <div class="stat stat--lime"><span class="stat__value">500+</span><span class="stat__label">регистраций в месяц</span></div>
+              <div class="stat stat--blue"><span class="stat__value">800 000 ₽</span><span class="stat__label">выручка при бюджете 160 000 ₽</span></div>
+            </div>
+            <div class="case-card__cols">
+              <div>
+                <h4>Задача</h4>
+                <p>Привести на платформу людей, которые зарегистрируются и купят анализы матчей, и держать цену регистрации низкой.</p>
+              </div>
+              <div>
+                <h4>Что сделал</h4>
+                <ul class="case-card__list">
+                  <li>Настроил цели в Метрике на регистрацию и оплату</li>
+                  <li>Собрал ключевые фразы по видам спорта и минус-фразы</li>
+                  <li>Развёл поиск и РСЯ по отдельным кампаниям</li>
+                  <li>Сделал баннеры для РСЯ</li>
+                  <li>Отключал площадки и запросы без регистраций</li>
+                </ul>
+              </div>
+            </div>
+            <div class="case-card__foot"><span>Каждый рубль рекламы вернул 5 ₽</span><a class="case-card__link" href="https://valorix.ru" target="_blank" rel="noopener">Открыть сайт ↗</a></div>
+          </div>
+        </article>
+        <article class="case-card">
+          <div class="case-media case-media--tg reveal">
+            <div class="case-media__bar"><i></i><i></i><i></i><span>Telegram Ads</span></div>
+            <div class="case-media__screen case-media__screen--tg">
+              <div class="tg-ad">
+                <div class="tg-ad__logo"><img src="cases/pumphunter.jpg" alt="Логотип PumpHunter AI" width="600" height="600" loading="lazy" onerror="this.remove()"><span>PH</span></div>
+                <p class="tg-ad__name">PumpHunter AI</p>
+                <p class="tg-ad__sub">Telegram-канал · криптовалюта</p>
+                <div class="tg-ad__price"><s>187 ₽</s><b>70 ₽</b></div>
+                <p class="tg-ad__cap">цена подписчика</p>
+              </div>
+            </div>
+          </div>
+          <div class="case-card__info reveal">
+            <div class="case-card__head"><span class="case__tag case__tag--blue">Telegram Ads</span><span class="case-card__meta">Telegram-канал PumpHunter AI, криптовалюта</span></div>
+            <h3 class="case-card__title">Цена подписчика снизилась с 187 до 70 ₽</h3>
+            <div class="case-card__stats">
+              <div class="stat stat--yellow"><span class="stat__value stat__value--compare"><s>187</s><span class="stat__arrow" aria-hidden="true">→</span>70 ₽</span><span class="stat__label">цена подписчика: было → стало</span></div>
+              <div class="stat stat--lime"><span class="stat__value">−63%</span><span class="stat__label">к цене подписчика</span></div>
+              <div class="stat stat--blue"><span class="stat__value">×2,7</span><span class="stat__label">больше подписчиков на тот же бюджет</span></div>
+            </div>
+            <div class="case-card__cols">
+              <div>
+                <h4>Задача</h4>
+                <p>Канал уже рекламировался в Telegram Ads, но подписчик обходился слишком дорого.</p>
+              </div>
+              <div>
+                <h4>Что сделал</h4>
+                <ul class="case-card__list">
+                  <li>Подобрал каналы, где сидит аудитория проекта</li>
+                  <li>Протестировал несколько вариантов объявлений</li>
+                  <li>Отключил дорогие связки и перенёс бюджет в лучшие</li>
+                  <li>Каждый день следил за ценой подписчика</li>
+                </ul>
+              </div>
+            </div>
+            <div class="case-card__foot"><span>Найдена рабочая связка, которую можно масштабировать</span></div>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
     <!-- SERVICES -->
     <section class="section section--cream" id="services">
       <div class="container">
-        <h2 class="section__title reveal">Услуги</h2>
-        <p class="section__lead reveal">Работаю с двумя площадками: Яндекс Директ ловит тех, кто уже ищет ваш товар, а Telegram Ads приводит аудиторию из тематических каналов.</p>
-
-        <div class="services">
-          <article class="service service--yellow reveal">
-            <div class="service__top">
-              <span class="service__num">01</span>
-              <h3 class="service__title">Яндекс Директ</h3>
-            </div>
-            <p class="service__desc">Поиск, РСЯ и Мастер кампаний. Ловим горячий спрос тех, кто уже ищет ваш товар или услугу.</p>
-            <ul class="service__list">
-              <li>Сбор и чистка семантики</li>
-              <li>Настройка Метрики и целей</li>
-              <li>Объявления и креативы</li>
-              <li>Ретаргетинг и автостратегии</li>
-              <li>Еженедельная оптимизация</li>
-            </ul>
-            <div class="service__budget">
-              <span class="service__budget-label">Рекомендуемый рекламный бюджет</span>
-              <span class="service__budget-value">от 10 000 ₽ <small>/ тест</small></span>
-            </div>
-            <div class="service__foot">
-              <a href="#prices" class="service__price">Настройка — 8 000 ₽<span>Все цены →</span></a>
-              <a href="https://t.me/andrusha_pv" class="btn btn--dark" target="_blank" rel="noopener">Обсудить</a>
-            </div>
-          </article>
-
-          <article class="service service--blue reveal">
-            <div class="service__top">
-              <span class="service__num">02</span>
-              <h3 class="service__title">Telegram Ads</h3>
-            </div>
-            <p class="service__desc">Официальная реклама в каналах Telegram. Привожу подписчиков в канал и клиентов в бота или на сайт.</p>
-            <ul class="service__list">
-              <li>Подбор каналов и тематик</li>
-              <li>Тексты объявлений до 160 символов</li>
-              <li>Настройка аудиторий</li>
-              <li>Аналитика стоимости подписчика</li>
-              <li>Масштабирование связок</li>
-            </ul>
-            <div class="service__budget">
-              <span class="service__budget-label">Рекомендуемый рекламный бюджет</span>
-              <span class="service__budget-value">от 10 000 ₽ <small>/ тест</small></span>
-            </div>
-            <div class="service__foot">
-              <a href="#prices" class="service__price">Настройка — 6 000 ₽<span>Все цены →</span></a>
-              <a href="https://t.me/andrusha_pv" class="btn btn--dark" target="_blank" rel="noopener">Обсудить</a>
-            </div>
-          </article>
-
-        </div>
-
         <div class="scope">
           <h3 class="scope__title reveal">Что именно я делаю<br>с вашим Директом</h3>
           <p class="scope__lead reveal">Вы занимаетесь бизнесом, а реклама на мне: настройка, контроль бюджета и ставок, чистка лишних запросов и площадок. Разбираться в кабинете и следить за обновлениями Директа не нужно, раз в неделю вы получаете отчёт в цифрах.</p>
@@ -390,120 +455,6 @@
       </div>
     </section>
 
-    <!-- CASES -->
-    <section class="section section--dark" id="cases">
-      <div class="container">
-        <h2 class="section__title reveal">Кейсы</h2>
-        <p class="section__lead reveal">Реальные запуски: задача, что сделано и цифры из рекламного кабинета.</p>
-
-        <article class="case-full reveal">
-          <div class="case-full__head">
-            <span class="case__tag case__tag--blue">Telegram Ads</span>
-            <span class="case-full__meta">5 дней · тестовый бюджет</span>
-          </div>
-          <h3 class="case-full__title">Telegram-канал<br>в криптотематике</h3>
-
-          <div class="case-full__stats">
-            <div class="stat stat--yellow">
-              <span class="stat__value stat__value--compare"><s>187</s><span class="stat__arrow" aria-hidden="true">→</span>75 ₽</span>
-              <span class="stat__label">цена подписчика: было → стало</span>
-            </div>
-            <div class="stat stat--lime">
-              <span class="stat__value">−60%</span>
-              <span class="stat__label">снижение цены подписчика</span>
-            </div>
-            <div class="stat stat--blue">
-              <span class="stat__value">132</span>
-              <span class="stat__label">новых подписчика</span>
-            </div>
-            <div class="stat stat--cream">
-              <span class="stat__value">10 000 ₽</span>
-              <span class="stat__label">рекламный бюджет</span>
-            </div>
-          </div>
-
-          <details class="case-full__more">
-            <summary class="case-full__toggle">
-              <span class="case-full__toggle-open">Подробнее о кейсе</span>
-              <span class="case-full__toggle-close">Свернуть</span>
-            </summary>
-          <div class="case-full__body">
-            <div>
-              <h4>Задача</h4>
-              <p>Оптимизировать рекламу канала и за небольшой тестовый бюджет найти связку, которая даёт подписчиков по минимальной цене.</p>
-              <h4>О нише</h4>
-              <p>Крипта — одна из самых конкурентных тематик в Telegram Ads: много каналов борются за одну аудиторию, поэтому подписчики здесь дорогие, а аудитория быстро привыкает к однотипной рекламе. Выигрывает тот, кто тестирует подачу, а не просто поднимает ставку.</p>
-            </div>
-            <div>
-              <h4>Что сделано</h4>
-              <ul class="case-full__list">
-                <li>Разобрал рекламу конкурентов в нише и выделил, чем канал отличается</li>
-                <li>Подготовил 4 креатива с разной подачей и запустил их параллельно</li>
-                <li>Каждый день сравнивал цену подписчика по объявлениям</li>
-                <li>Отключал слабые варианты и переносил бюджет в лучшие</li>
-              </ul>
-              <h4>Результат</h4>
-              <p>За 5 дней цена подписчика снизилась с 187 ₽ до 75 ₽ — в 2,5 раза. Найдена рабочая связка, которую можно масштабировать на больший бюджет.</p>
-            </div>
-          </div>
-          </details>
-        </article>
-
-        <article class="case-full reveal">
-          <div class="case-full__head">
-            <span class="case__tag case__tag--yellow">Яндекс Директ</span>
-            <span class="case-full__meta">3 месяца · запуск с нуля</span>
-          </div>
-          <h3 class="case-full__title">Спортивный<br>сайт</h3>
-
-          <div class="case-full__stats">
-            <div class="stat stat--yellow">
-              <span class="stat__value">2 135</span>
-              <span class="stat__label">регистраций на сайте</span>
-            </div>
-            <div class="stat stat--lime">
-              <span class="stat__value">56 ₽</span>
-              <span class="stat__label">цена регистрации</span>
-            </div>
-            <div class="stat stat--blue">
-              <span class="stat__value">14</span>
-              <span class="stat__label">креативов в тестах</span>
-            </div>
-            <div class="stat stat--cream">
-              <span class="stat__value">120 000 ₽</span>
-              <span class="stat__label">рекламный бюджет</span>
-            </div>
-          </div>
-
-          <details class="case-full__more">
-            <summary class="case-full__toggle">
-              <span class="case-full__toggle-open">Подробнее о кейсе</span>
-              <span class="case-full__toggle-close">Свернуть</span>
-            </summary>
-          <div class="case-full__body">
-            <div>
-              <h4>Задача</h4>
-              <p>Запустить рекламу в Яндекс Директ с нуля: у проекта не было ни рекламного кабинета, ни истории кампаний. Нужно было получить регистрации на сайте по понятной и выгодной цене.</p>
-              <h4>Подход</h4>
-              <p>Поиск и РСЯ работают по-разному: на поиске человек сам ищет тему, а в РСЯ рекламу видят на других сайтах, и ей нужно зацепить внимание. Поэтому кампании запускались раздельно, а бюджет и креативы под каждую настраивались отдельно.</p>
-            </div>
-            <div>
-              <h4>Что сделано</h4>
-              <ul class="case-full__list">
-                <li>Запустил рекламу с нуля и настроил отслеживание регистраций</li>
-                <li>Развёл поиск и РСЯ по отдельным кампаниям</li>
-                <li>Подготовил и протестировал 14 креативов</li>
-                <li>Оставлял объявления с лучшей ценой регистрации, слабые отключал</li>
-              </ul>
-              <h4>Результат</h4>
-              <p>За 3 месяца — 2 135 регистраций при бюджете 120 000 ₽. Средняя цена регистрации — 56 ₽.</p>
-            </div>
-          </div>
-          </details>
-        </article>
-      </div>
-    </section>
-
     <!-- FAQ -->
     <section class="section section--cream" id="faq">
       <div class="container container--narrow">
@@ -561,6 +512,6 @@
     </div>
   </footer>
 
-  <script src="index.js?v=8"></script>
+  <script src="index.js?v=10"></script>
 </body>
 </html>
