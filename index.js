@@ -120,6 +120,7 @@ document.querySelectorAll('.case-media__video').forEach((video) => {
 });
 
 // Lead forms
+const LEAD_ENDPOINT = 'https://functions.yandexcloud.net/d4e72hoclu2lq43ql28v'; // функция в Яндекс Облаке
 const goal = (name) => { try { if (window.ym) window.ym(113559406, 'reachGoal', name); } catch (e) { /* noop */ } };
 const leadSections = [...document.querySelectorAll('section.lead')];
 
@@ -178,11 +179,41 @@ document.querySelectorAll('.lead-form').forEach((form) => {
       return;
     }
 
-    // TODO: отправка заявки (подключим позже вместе с воронкой)
-    goal('lead_form');
-    form.querySelector('[data-out="messenger"]').textContent = data.get('messenger');
-    form.querySelector('.lead-form__fields').hidden = true;
-    form.querySelector('.lead-form__success').hidden = false;
+    const submit = form.querySelector('.lead-form__submit');
+    const done = () => {
+      goal('lead_form');
+      form.querySelector('[data-out="messenger"]').textContent = data.get('messenger');
+      form.querySelector('.lead-form__fields').hidden = true;
+      form.querySelector('.lead-form__success').hidden = false;
+    };
+    if (!LEAD_ENDPOINT) { done(); return; }
+
+    submit.disabled = true;
+    submit.classList.add('is-loading');
+    fetch(LEAD_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: String(data.get('name')).trim(),
+        phone: String(data.get('phone')).trim(),
+        budget: data.get('budget'),
+        messenger: data.get('messenger'),
+        form: form.closest('section.lead') ? form.closest('section.lead').id : '',
+        website: data.get('website') || '',
+      }),
+    })
+      .then((res) => res.json().catch(() => ({})).then((out) => {
+        if (!res.ok || !out.ok) throw new Error('send');
+        done();
+      }))
+      .catch(() => {
+        error.textContent = 'Не удалось отправить заявку. Проверьте интернет и попробуйте ещё раз.';
+        error.hidden = false;
+      })
+      .finally(() => {
+        submit.disabled = false;
+        submit.classList.remove('is-loading');
+      });
   });
 });
 
