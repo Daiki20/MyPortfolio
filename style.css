@@ -1337,3 +1337,5 @@ ul, ol { list-style: none; }
   .combo__sticker { top: -22px; right: 12px; width: 96px; }
   .combo__sticker b { font-size: 26px; }
 }
+.hero__offer-icon--zero { font: 900 20px/1 var(--font-display); white-space: nowrap; }
+@media (max-width: 700px) { .hero__offer-icon--zero { font-size: 16px; } }
