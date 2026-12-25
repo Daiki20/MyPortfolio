@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@800;900&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="style.css?v=19">
 
   <!-- Yandex.Metrika counter -->
   <script type="text/javascript">
@@ -39,12 +39,12 @@
       <nav class="nav" id="nav">
         <a href="#cases">Кейсы</a>
         <a href="#services">Услуги</a>
-        <a href="#prices">Цены</a>
         <a href="#why">Почему я</a>
         <a href="#process">Как работаю</a>
+        <a href="#prices">Цены</a>
         <a href="#faq">Вопросы</a>
       </nav>
-      <a href="#lead-1" class="btn btn--dark header__cta" data-lead>Оставить заявку</a>
+      <a href="#lead-1" class="btn btn--dark header__cta" data-lead>Бесплатный аудит</a>
       <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
     </div>
   </header>
@@ -78,11 +78,11 @@
         </div>
         <p class="hero__lead reveal">Запускаю и веду рекламу в Яндекс Директ и Telegram Ads. Без слитого бюджета: считаю стоимость заявки и прозрачно показываю, куда уходит каждый рубль.</p>
         <div class="hero__offer reveal">
-          <span class="hero__offer-icon" aria-hidden="true">₽</span>
-          <p><strong>Беру небольшую плату за свою работу</strong> — больше вашего бюджета уходит в рекламу, а не на оплату подрядчика.</p>
+          <span class="hero__offer-icon hero__offer-icon--zero" aria-hidden="true">0&nbsp;₽</span>
+          <p><strong>Бесплатно проверю вашу рекламу</strong> — найду, где сливается бюджет, и скажу, что исправить. Даже если дальше решите работать сами.</p>
         </div>
         <div class="hero__actions reveal">
-          <a href="#lead-1" class="btn btn--lime btn--lg" data-lead>Обсудить проект</a>
+          <a href="#lead-1" class="btn btn--lime btn--lg" data-lead>Получить бесплатный аудит</a>
           <a href="#cases" class="btn btn--ghost btn--lg">Смотреть кейсы</a>
         </div>
         <ul class="hero__chips reveal">
@@ -92,7 +92,7 @@
         </div>
         <figure class="hero__media reveal">
           <img src="img/andrey.jpg" width="800" height="1000" alt="Андрей, таргетолог" fetchpriority="high" onerror="this.closest('figure').hidden=true">
-          <span class="hero__sticker" aria-hidden="true">Доступные<br>цены</span>
+          <span class="hero__sticker" aria-hidden="true">Аудит<br>0&nbsp;₽</span>
           <figcaption class="hero__badge"><b>Андрей</b>таргетолог · отвечаю лично</figcaption>
         </figure>
       </div>
@@ -181,12 +181,13 @@
       <div class="container">
         <div class="lead__box">
           <div class="lead__info reveal">
-            <p class="lead__eyebrow">Заявка</p>
-            <h2 class="lead__title">Хотите такие же цифры?</h2>
-            <p class="lead__text">Оставьте заявку: я напишу вам в мессенджер, задам пару вопросов о бизнесе и назову цену и срок запуска.</p>
+            <p class="lead__eyebrow">Бесплатный аудит</p>
+            <h2 class="lead__title">Проверю вашу рекламу бесплатно</h2>
+            <p class="lead__text">Посмотрю рекламный кабинет и сайт, найду ошибки, из-за которых вы переплачиваете за заявку, и пришлю в мессенджер, что с ними сделать.</p>
             <ul class="lead__points">
+              <li>Конкретные ошибки и как их исправить, без воды</li>
+              <li>Рекламы ещё нет — разберу сайт и нишу и подскажу, с чего начать</li>
               <li>Бесплатно и ни к чему не обязывает</li>
-              <li>Рекламный кабинет и данные остаются у вас</li>
             </ul>
           </div>
           <form class="lead-form reveal" novalidate>
@@ -223,12 +224,12 @@
               </label>
               <label class="lf-hp" aria-hidden="true">Сайт<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
               <p class="lf-error" hidden></p>
-              <button type="submit" class="btn btn--lime btn--lg lead-form__submit">Отправить заявку <span aria-hidden="true">→</span></button>
+              <button type="submit" class="btn btn--lime btn--lg lead-form__submit">Получить аудит <span aria-hidden="true">→</span></button>
             </div>
             <div class="lead-form__success" hidden>
               <span class="lead-form__check" aria-hidden="true">✓</span>
               <h3>Заявка отправлена</h3>
-              <p>Спасибо! Напишу вам в <b data-out="messenger">мессенджер</b> в ближайшее время, задам пару вопросов и назову цену и срок.</p>
+              <p>Спасибо! Напишу вам в <b data-out="messenger">мессенджер</b> в ближайшее время, уточню пару деталей и пришлю разбор вашей рекламы.</p>
             </div>
           </form>
         </div>
@@ -295,6 +296,60 @@
       </div>
     </section>
 
+    <!-- WHY -->
+    <section class="section section--dark" id="why">
+      <div class="container">
+        <h2 class="section__title reveal">Почему со мной<br><span class="accent-lime">удобно</span></h2>
+        <div class="why">
+          <div class="why__item reveal">
+            <h3>Считаю деньги, а не клики</h3>
+            <p>Главная метрика — стоимость заявки и продажи. Охваты и CTR важны только тогда, когда приносят клиентов.</p>
+          </div>
+          <div class="why__item reveal">
+            <h3>Прозрачная отчётность</h3>
+            <p>Регулярно показываю, сколько потрачено, сколько пришло заявок и что я меняю дальше.</p>
+          </div>
+          <div class="why__item reveal">
+            <h3>Связь в мессенджере</h3>
+            <p>Без бюрократии и долгих созвонов: общаемся в WhatsApp или Telegram, как вам удобнее.</p>
+          </div>
+          <div class="why__item reveal">
+            <h3>Тестирую гипотезы</h3>
+            <p>Запускаю несколько связок «аудитория + креатив + оффер» и оставляю только работающие.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section section--cream" id="process">
+      <div class="container">
+        <h2 class="section__title reveal">Как я работаю</h2>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__num">1</span>
+            <div><h3>Бесплатный аудит</h3><p>Разбираю вашу текущую рекламу или сайт, показываю ошибки и точки роста. Обсуждаем цели и бюджет.</p></div>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">2</span>
+            <div><h3>Анализ и стратегия</h3><p>Изучаю нишу, конкурентов и аудиторию. Предлагаю площадки и план запуска.</p></div>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">3</span>
+            <div><h3>Настройка</h3><p>Ставлю аналитику, готовлю объявления и креативы, собираю кампании.</p></div>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">4</span>
+            <div><h3>Запуск и тесты</h3><p>Запускаю рекламу, отслеживаю первые результаты, отключаю неэффективное.</p></div>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">5</span>
+            <div><h3>Оптимизация и рост</h3><p>Снижаю стоимость заявки и масштабирую то, что работает лучше всего.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <!-- PRICES -->
     <section class="section section--dark prices" id="prices">
       <div class="container">
@@ -306,6 +361,15 @@
           </div>
         </div>
         <p class="section__lead reveal">Цена одинаковая для Яндекс Директа и Telegram Ads. Рекламный бюджет оплачивается площадке отдельно.</p>
+
+        <div class="price-free reveal">
+          <div class="price-free__value">0&nbsp;₽</div>
+          <div class="price-free__text">
+            <h3>Аудит вашей рекламы</h3>
+            <p>С него начинается любая работа: разберу кабинет или сайт и покажу, где теряются деньги. Решение о тарифе — уже после.</p>
+          </div>
+          <a href="#lead-2" class="btn btn--lime btn--lg" data-lead>Хочу аудит</a>
+        </div>
 
         <div class="plans">
           <article class="plan plan--light reveal">
@@ -386,7 +450,8 @@
             <h2 class="lead__title">Посчитаю стоимость под вашу задачу</h2>
             <p class="lead__text">Цена зависит от ниши и объёма работы. Оставьте заявку, и я назову точную стоимость настройки и ведения.</p>
             <ul class="lead__points">
-              <li>Бесплатно и ни к чему не обязывает</li>
+              <li>Начнём с бесплатного аудита вашей рекламы</li>
+              <li>Скажу, какой тариф вам подойдёт и окупится ли комплекс</li>
               <li>Рекламный кабинет и данные остаются у вас</li>
             </ul>
           </div>
@@ -438,70 +503,20 @@
 
     <div class="marquee marquee--alt" aria-hidden="true">
       <div class="marquee__track">
-        <span>Яндекс Директ</span><i></i><span>Telegram Ads</span><i></i><span>Доступные цены</span><i></i><span>Заявки, а не клики</span><i></i>
-        <span>Яндекс Директ</span><i></i><span>Telegram Ads</span><i></i><span>Доступные цены</span><i></i><span>Заявки, а не клики</span><i></i>
+        <span>Яндекс Директ</span><i></i><span>Telegram Ads</span><i></i><span>Бесплатный аудит</span><i></i><span>Заявки, а не клики</span><i></i>
+        <span>Яндекс Директ</span><i></i><span>Telegram Ads</span><i></i><span>Бесплатный аудит</span><i></i><span>Заявки, а не клики</span><i></i>
       </div>
     </div>
-
-    <!-- WHY -->
-    <section class="section section--dark" id="why">
-      <div class="container">
-        <h2 class="section__title reveal">Почему со мной<br><span class="accent-lime">удобно</span></h2>
-        <div class="why">
-          <div class="why__item reveal">
-            <h3>Считаю деньги, а не клики</h3>
-            <p>Главная метрика — стоимость заявки и продажи. Охваты и CTR важны только тогда, когда приносят клиентов.</p>
-          </div>
-          <div class="why__item reveal">
-            <h3>Прозрачная отчётность</h3>
-            <p>Регулярно показываю, сколько потрачено, сколько пришло заявок и что я меняю дальше.</p>
-          </div>
-          <div class="why__item reveal">
-            <h3>Связь в мессенджере</h3>
-            <p>Без бюрократии и долгих созвонов: общаемся в WhatsApp или Telegram, как вам удобнее.</p>
-          </div>
-          <div class="why__item reveal">
-            <h3>Тестирую гипотезы</h3>
-            <p>Запускаю несколько связок «аудитория + креатив + оффер» и оставляю только работающие.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROCESS -->
-    <section class="section section--cream" id="process">
-      <div class="container">
-        <h2 class="section__title reveal">Как я работаю</h2>
-        <ol class="steps">
-          <li class="step reveal">
-            <span class="step__num">1</span>
-            <div><h3>Знакомство</h3><p>Обсуждаем бизнес, продукт, цели и бюджет. Оставьте заявку, это бесплатно.</p></div>
-          </li>
-          <li class="step reveal">
-            <span class="step__num">2</span>
-            <div><h3>Анализ и стратегия</h3><p>Изучаю нишу, конкурентов и аудиторию. Предлагаю площадки и план запуска.</p></div>
-          </li>
-          <li class="step reveal">
-            <span class="step__num">3</span>
-            <div><h3>Настройка</h3><p>Ставлю аналитику, готовлю объявления и креативы, собираю кампании.</p></div>
-          </li>
-          <li class="step reveal">
-            <span class="step__num">4</span>
-            <div><h3>Запуск и тесты</h3><p>Запускаю рекламу, отслеживаю первые результаты, отключаю неэффективное.</p></div>
-          </li>
-          <li class="step reveal">
-            <span class="step__num">5</span>
-            <div><h3>Оптимизация и рост</h3><p>Снижаю стоимость заявки и масштабирую то, что работает лучше всего.</p></div>
-          </li>
-        </ol>
-      </div>
-    </section>
 
     <!-- FAQ -->
     <section class="section section--cream" id="faq">
       <div class="container container--narrow">
         <h2 class="section__title reveal">Частые вопросы</h2>
         <div class="faq">
+          <details class="faq__item reveal">
+            <summary>Что входит в бесплатный аудит?</summary>
+            <p>Смотрю рекламный кабинет: ключевые фразы, минус-слова, поисковые запросы, площадки РСЯ, объявления, стратегию и цели в Метрике. Плюс сайт — понятен ли оффер и удобно ли оставить заявку. Присылаю список ошибок и что с ними сделать. Если рекламы ещё нет, разбираю сайт и нишу и подсказываю, с чего начать. Аудит ни к чему не обязывает: можете исправить всё сами.</p>
+          </details>
           <details class="faq__item reveal">
             <summary>Какой рекламный бюджет нужен для старта?</summary>
             <p>Рекомендую стартовать с таких сумм: Яндекс Директ и Telegram Ads — от 10 000 ₽ на тест. Это деньги, которые идут напрямую площадке за показы рекламы, оплата моей работы считается отдельно. Точную сумму подберём под вашу нишу и цели.</p>
@@ -531,9 +546,9 @@
       <div class="container">
         <div class="lead__box">
           <div class="lead__info reveal">
-            <p class="lead__eyebrow">Заявка</p>
-            <h2 class="lead__title">Обсудим ваш проект?</h2>
-            <p class="lead__text">Расскажите о задаче в мессенджере, а я предложу, как привлечь клиентов из Яндекс Директа или Telegram Ads.</p>
+            <p class="lead__eyebrow">Бесплатный аудит</p>
+            <h2 class="lead__title">Начнём с бесплатного аудита?</h2>
+            <p class="lead__text">Оставьте контакты: разберу вашу рекламу или сайт и предложу, как получать заявки из Яндекс Директа и Telegram Ads.</p>
             <ul class="lead__points">
               <li>Бесплатно и ни к чему не обязывает</li>
               <li>Рекламный кабинет и данные остаются у вас</li>
@@ -573,7 +588,7 @@
               </label>
               <label class="lf-hp" aria-hidden="true">Сайт<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
               <p class="lf-error" hidden></p>
-              <button type="submit" class="btn btn--lime btn--lg lead-form__submit">Отправить заявку <span aria-hidden="true">→</span></button>
+              <button type="submit" class="btn btn--lime btn--lg lead-form__submit">Получить аудит <span aria-hidden="true">→</span></button>
             </div>
             <div class="lead-form__success" hidden>
               <span class="lead-form__check" aria-hidden="true">✓</span>
