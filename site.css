@@ -236,16 +236,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .case__screen { aspect-ratio: 16 / 10; background: #0a0f2e; }
 .case__screen video { width: 100%; height: 100%; object-fit: cover; }
 .case__screen.is-empty { background: url(img/silk.svg) center / cover; }
-.case__body { display: grid; gap: 18px; padding-right: 12px; }
-.case__tag { font-size: 13px; color: var(--blue-soft); letter-spacing: .02em; }
-.case__title { font-size: clamp(22px, 2.2vw, 30px); line-height: 1.15; font-weight: 500; }
-.case__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.case__stats div { padding: 16px; border-radius: 16px; background: rgba(61, 85, 255, .12); border: 1px solid rgba(142, 160, 255, .2); display: grid; gap: 4px; align-content: start; }
-.case__stats b { font-size: clamp(20px, 2vw, 28px); font-weight: 600; line-height: 1.1; white-space: nowrap; }
-.case__stats span { font-size: 12.5px; line-height: 1.35; color: var(--muted); }
-.case__task { color: var(--muted); font-size: 15px; }
-.case__link { justify-self: start; font-size: 14px; color: #fff; border-bottom: 1px solid rgba(255, 255, 255, .35); padding-bottom: 2px; }
-.case__link:hover { border-color: #fff; }
+.case__body { display: flex; flex-direction: column; gap: 26px; padding: 8px 12px 8px 4px; align-self: stretch; justify-content: center; }
+.case__head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.case__platform { display: inline-flex; align-items: center; height: 30px; padding: 0 14px; border-radius: 999px; background: rgba(61, 85, 255, .22); border: 1px solid rgba(142, 160, 255, .35); color: #dfe4ff; font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.case__meta { font-size: 14px; color: var(--muted); }
+.case__title { font-family: var(--font-head); font-weight: 800; text-transform: uppercase; font-size: clamp(32px, 3vw, 54px); line-height: .98; letter-spacing: 0; }
+.case__stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.case__stats div { display: grid; gap: 6px; align-content: start; padding: 20px 20px 20px 0; }
+.case__stats div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+.case__stats b { font-family: var(--font-head); font-weight: 800; font-size: clamp(34px, 3.2vw, 58px); line-height: .95; white-space: nowrap; color: #fff; }
+.case__stats div:first-child b { color: var(--blue-soft); }
+.case__stats span { font-size: 13px; line-height: 1.4; color: var(--muted); max-width: 200px; }
+.case__done { display: grid; gap: 12px; }
+.case__done-title { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--blue-soft); }
+.case__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.case__chips li { padding: 8px 14px; border-radius: 999px; background: rgba(255, 255, 255, .06); border: 1px solid var(--line); font-size: 13.5px; color: rgba(255, 255, 255, .85); }
+.case__link { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .3); font-size: 14px; font-weight: 500; color: #fff; transition: border-color .2s, background .2s; }
+.case__link:hover { border-color: #fff; background: rgba(255, 255, 255, .06); }
 
 /* Lead */
 .lead__box { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
@@ -475,8 +482,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .approach__grid, .services, .prices, .prices-notes { grid-template-columns: 1fr; }
   .case { padding: 14px; }
   .case__stats { grid-template-columns: 1fr 1fr; }
-  .case__stats div:last-child { grid-column: 1 / -1; }
-  .case__stats b { font-size: 22px; }
+  .case__stats div:last-child { grid-column: 1 / -1; padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  .case__stats b { font-size: 34px; }
+  .case__stats div { padding: 16px 12px 16px 0; }
+  .case__stats div + div { padding-left: 14px; }
   .lead-form { padding: 22px 18px; }
   .lead-form__row { grid-template-columns: 1fr; }
   .about { padding: 24px 18px; border-radius: 26px; }
