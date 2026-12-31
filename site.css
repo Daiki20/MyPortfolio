@@ -314,8 +314,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .about__stats span { font-size: 13px; line-height: 1.35; color: var(--ink-2); }
 .about__media { position: relative; display: grid; grid-template-columns: 1fr .78fr; gap: 16px; align-items: end; }
 .about__photo { border-radius: 26px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--navy); position: relative; }
-.about__photo img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.75); }
-.about__photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(200deg, rgba(61, 85, 255, .45), transparent 60%); mix-blend-mode: color; }
+.about__photo img { width: 100%; height: 100%; object-fit: cover; }
 .about__cert { display: grid; gap: 10px; transition: transform .25s; }
 .about__cert:hover { transform: translateY(-4px); }
 .about__cert .cert-img { border-radius: 16px; box-shadow: 0 24px 50px -20px rgba(45, 48, 217, .7); }
