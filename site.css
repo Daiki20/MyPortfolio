@@ -518,3 +518,32 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .hero__title { font-size: clamp(40px, 12.2vw, 56px); }
   .title, .approach__title { font-size: clamp(34px, 10vw, 46px); }
 }
+
+/* ===== Direct contacts ===== */
+.direct { margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--line-dark); display: grid; gap: 12px; }
+.direct p { font-size: 14.5px; color: var(--ink-2); }
+.direct__links { display: flex; flex-wrap: wrap; gap: 10px; }
+.msg-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 20px 0 12px; border-radius: 999px; background: var(--white); border: 1px solid var(--line-dark); color: var(--ink); font-size: 15px; font-weight: 500; transition: transform .2s, box-shadow .2s; }
+.msg-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -12px rgba(10, 15, 46, .4); }
+.msg-btn svg, .btn--icon svg, .footer__link svg { width: 24px; height: 24px; flex: none; }
+.msg-btn[hidden], .footer__link[hidden] { display: none; }
+.cta__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn--icon { padding-left: 16px; }
+.footer__link { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-size: 14.5px; }
+.footer__link:hover { color: var(--blue-soft); }
+
+/* Floating "write me" */
+.fab { position: fixed; right: 22px; bottom: 22px; z-index: 60; display: grid; justify-items: end; gap: 10px; }
+.fab__btn { display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 22px 0 18px; border: 0; border-radius: 999px; background: var(--blue); color: #fff; font-size: 15px; font-weight: 600; box-shadow: 0 14px 34px -10px rgba(61, 85, 255, .8); transition: transform .2s, background .2s; }
+.fab__btn:hover { transform: translateY(-2px); background: #4b62ff; }
+.fab__btn svg { width: 22px; height: 22px; fill: currentColor; }
+.fab__menu { display: grid; gap: 8px; padding: 16px; border-radius: 20px; background: #fff; color: var(--ink); box-shadow: 0 24px 50px -16px rgba(0, 0, 30, .6); min-width: 230px; }
+.fab__menu[hidden] { display: none; }
+.fab__menu p { font-size: 13px; color: var(--ink-2); margin-bottom: 2px; }
+.fab__menu .msg-btn { box-shadow: none; }
+@media (max-width: 640px) {
+  .fab { right: 14px; bottom: 14px; }
+  .fab__btn { height: 52px; padding: 0 16px; }
+  .fab__btn span { display: none; }
+  .cta__actions .btn { width: 100%; }
+}
