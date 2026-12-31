@@ -2,15 +2,24 @@
 const burger = document.getElementById('burger');
 const nav = document.getElementById('nav');
 
+const header = document.getElementById('header');
+
 burger.addEventListener('click', () => {
   const open = nav.classList.toggle('is-open');
   burger.setAttribute('aria-expanded', String(open));
+  header.classList.toggle('menu-open', open);
 });
+
+// Header background after scroll
+const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 20);
+onScroll();
+window.addEventListener('scroll', onScroll, { passive: true });
 
 nav.querySelectorAll('a').forEach((link) => {
   link.addEventListener('click', () => {
     nav.classList.remove('is-open');
     burger.setAttribute('aria-expanded', 'false');
+    header.classList.remove('menu-open');
   });
 });
 
@@ -98,7 +107,7 @@ if (voice) {
 
 // Case videos: play only while visible, show placeholder if a file is missing
 document.querySelectorAll('.case-media__video').forEach((video) => {
-  const screen = video.closest('.case-media__screen');
+  const screen = video.closest('.case__screen');
   const empty = () => screen.classList.add('is-empty');
   video.addEventListener('error', empty);
   const source = video.querySelector('source');
@@ -130,11 +139,12 @@ document.querySelectorAll('[data-lead]').forEach((link) => {
     if (!leadSections.length) return;
     event.preventDefault();
     const fromY = link.getBoundingClientRect().top + window.scrollY;
-    const target = leadSections.find((sec) => sec.offsetTop > fromY + 40) || leadSections[leadSections.length - 1];
+    const byHref = leadSections.find((sec) => `#${sec.id}` === link.getAttribute('href'));
+    const target = byHref || leadSections.find((sec) => sec.offsetTop > fromY + 40) || leadSections[leadSections.length - 1];
     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     const box = target.querySelector('.lead-form');
     box.classList.remove('is-flash'); void box.offsetWidth; box.classList.add('is-flash');
-    if (typeof nav !== 'undefined' && nav) { nav.classList.remove('is-open'); }
+    if (typeof nav !== 'undefined' && nav) { nav.classList.remove('is-open'); burger.setAttribute('aria-expanded', 'false'); header.classList.remove('menu-open'); }
   });
 });
 
@@ -216,6 +226,29 @@ document.querySelectorAll('.lead-form').forEach((form) => {
       });
   });
 });
+
+// FAQ: one open answer at a time
+const faqItems = [...document.querySelectorAll('.faq__item')];
+faqItems.forEach((item) => {
+  item.addEventListener('toggle', () => {
+    if (item.open) faqItems.forEach((other) => { if (other !== item) other.open = false; });
+  });
+});
+
+// Certificate viewer
+const certModal = document.getElementById('cert');
+if (certModal) {
+  const close = () => { certModal.hidden = true; document.body.style.overflow = ''; };
+  document.querySelectorAll('[data-cert]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      certModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  certModal.addEventListener('click', (event) => { if (event.target === certModal || event.target.closest('.cert-modal__close')) close(); });
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !certModal.hidden) close(); });
+}
 
 // Current year
 document.getElementById('year').textContent = new Date().getFullYear();

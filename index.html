@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Андрей — таргетолог | Яндекс Директ и Telegram Ads</title>
-  <meta name="description" content="Настройка и ведение рекламы в Яндекс Директ и Telegram Ads. Приведу заявки и клиентов в ваш бизнес. Оставьте заявку на сайте.">
-  <meta property="og:title" content="Андрей — таргетолог">
+  <title>Андрей Пищев — директолог | Яндекс Директ и Telegram Ads</title>
+  <meta name="description" content="Настройка и ведение рекламы в Яндекс Директе и Telegram Ads. Сертифицированный специалист Директ Про. Бесплатный аудит вашей рекламы.">
+  <meta name="theme-color" content="#050816">
+  <meta property="og:title" content="Андрей Пищев — директолог">
   <meta property="og:description" content="Реклама, которая приводит клиентов: Яндекс Директ и Telegram Ads.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23250404'/><circle cx='50' cy='50' r='30' fill='%23CEF05E'/><circle cx='50' cy='50' r='12' fill='%23250404'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='28' fill='%23050816'/><circle cx='50' cy='50' r='26' fill='none' stroke='%233d55ff' stroke-width='10'/><circle cx='50' cy='50' r='8' fill='%23fff'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@800;900&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=19">
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css?v=1">
 
   <!-- Yandex.Metrika counter -->
   <script type="text/javascript">
@@ -30,21 +31,21 @@
 <body>
   <noscript><div><img src="https://mc.yandex.ru/watch/113559406" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 
-  <header class="header">
-    <div class="header__inner">
-      <a href="#top" class="logo">
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#top" class="logo" aria-label="Андрей Пищев — на главную">
         <span class="logo__mark" aria-hidden="true"></span>
-        <span class="logo__text">Андрей<small>таргетолог</small></span>
+        <span class="logo__text">Андрей Пищев<small>директолог</small></span>
       </a>
       <nav class="nav" id="nav">
         <a href="#cases">Кейсы</a>
-        <a href="#services">Услуги</a>
-        <a href="#why">Почему я</a>
-        <a href="#process">Как работаю</a>
-        <a href="#prices">Цены</a>
+        <a href="#about">Обо мне</a>
+        <a href="#prices">Тарифы</a>
+        <a href="#steps">Этапы</a>
         <a href="#faq">Вопросы</a>
+        <a href="#lead-1" class="nav__cta" data-lead>Бесплатный аудит</a>
       </nav>
-      <a href="#lead-1" class="btn btn--dark header__cta" data-lead>Бесплатный аудит</a>
+      <a href="#lead-1" class="btn btn--white btn--sm header__cta" data-lead>Бесплатный аудит <span aria-hidden="true">→</span></a>
       <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
     </div>
   </header>
@@ -53,144 +54,152 @@
 
     <!-- HERO -->
     <section class="hero">
-      <div class="container hero__grid">
-        <div class="hero__content">
-        <p class="hero__eyebrow reveal">Андрей · настройка и ведение рекламы</p>
-        <h1 class="hero__title reveal">Приведу <span class="accent-lime">заявки</span> из&nbsp;Яндекса и&nbsp;Telegram</h1>
+      <div class="hero__bg" aria-hidden="true"></div>
+      <figure class="hero__photo">
+        <img src="img/andrey.jpg" width="800" height="1000" alt="Андрей Пищев, директолог" fetchpriority="high">
+      </figure>
+      <div class="container hero__inner">
+        <p class="eyebrow reveal">Директолог · Яндекс Директ и Telegram Ads</p>
+        <h1 class="hero__title reveal">Реклама, где вы платите <span class="hl">за&nbsp;заявки</span>, а&nbsp;не за&nbsp;клики</h1>
+        <div class="hero__side reveal">
+          <p class="hero__lead">Настраиваю и веду рекламу, которая приводит клиентов. Считаю стоимость заявки и показываю, куда уходит каждый рубль.</p>
+          <div class="hero__actions">
+            <a href="#lead-1" class="btn btn--white btn--lg" data-lead>Бесплатный аудит рекламы <span aria-hidden="true">→</span></a>
+            <a href="#cases" class="btn btn--ghost btn--lg">Смотреть кейсы</a>
+          </div>
+        </div>
         <div class="voice reveal" id="voice" hidden>
-          <p class="voice__hint">Послушайте моё голосовое: за минуту расскажу, чем помогу</p>
-          <div class="voice__bubble">
-            <img class="voice__avatar" src="img/andrey.jpg" alt="" width="56" height="56">
-            <button class="voice__play" type="button" aria-label="Слушать голосовое сообщение">
-              <svg class="voice__icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
-              <svg class="voice__icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>
-            </button>
-            <div class="voice__body">
-              <div class="voice__wave" aria-hidden="true"></div>
-              <div class="voice__meta">
-                <span class="voice__time">0:00</span>
-                <span class="voice__unread" aria-hidden="true"></span>
-                <button class="voice__speed" type="button" aria-label="Скорость воспроизведения">1x</button>
-              </div>
-            </div>
+          <button class="voice__play" type="button" aria-label="Слушать голосовое сообщение">
+            <svg class="voice__icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+            <svg class="voice__icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>
+          </button>
+          <div class="voice__body">
+            <span class="voice__hint">Голосовое: за минуту расскажу, чем помогу</span>
+            <div class="voice__wave" aria-hidden="true"></div>
+          </div>
+          <div class="voice__meta">
+            <span class="voice__time">0:00</span>
+            <button class="voice__speed" type="button" aria-label="Скорость воспроизведения">1x</button>
           </div>
           <audio src="audio/voice.mp3" preload="metadata"></audio>
         </div>
-        <p class="hero__lead reveal">Запускаю и веду рекламу в Яндекс Директ и Telegram Ads. Без слитого бюджета: считаю стоимость заявки и прозрачно показываю, куда уходит каждый рубль.</p>
-        <div class="hero__offer reveal">
-          <span class="hero__offer-icon hero__offer-icon--zero" aria-hidden="true">0&nbsp;₽</span>
-          <p><strong>Бесплатно проверю вашу рекламу</strong> — найду, где сливается бюджет, и скажу, что исправить. Даже если дальше решите работать сами.</p>
-        </div>
-        <div class="hero__actions reveal">
-          <a href="#lead-1" class="btn btn--lime btn--lg" data-lead>Получить бесплатный аудит</a>
-          <a href="#cases" class="btn btn--ghost btn--lg">Смотреть кейсы</a>
-        </div>
-        <ul class="hero__chips reveal">
-          <li class="chip chip--yellow">Яндекс Директ</li>
-          <li class="chip chip--blue">Telegram Ads</li>
-        </ul>
-        </div>
-        <figure class="hero__media reveal">
-          <img src="img/andrey.jpg" width="800" height="1000" alt="Андрей, таргетолог" fetchpriority="high" onerror="this.closest('figure').hidden=true">
-          <span class="hero__sticker" aria-hidden="true">Аудит<br>0&nbsp;₽</span>
-          <figcaption class="hero__badge"><b>Андрей</b>таргетолог · отвечаю лично</figcaption>
-        </figure>
+        <a class="hero__cert reveal" href="#about">
+          <span class="hero__cert-dot" aria-hidden="true"></span>
+          <span><b>Сертифицированный специалист</b>Яндекс Директ Про · профессиональный уровень</span>
+        </a>
       </div>
     </section>
 
-    <!-- MARQUEE -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span>Заявки</span><i></i><span>Продажи</span><i></i><span>Подписчики</span><i></i><span>Трафик</span><i></i><span>Аналитика</span><i></i><span>Рост</span><i></i>
-        <span>Заявки</span><i></i><span>Продажи</span><i></i><span>Подписчики</span><i></i><span>Трафик</span><i></i><span>Аналитика</span><i></i><span>Рост</span><i></i>
+    <!-- APPROACH -->
+    <section class="section section--black" id="approach">
+      <div class="container approach">
+        <div class="approach__intro reveal">
+          <p class="approach__text">Работаю с бизнесом, которому нужны заявки, а не охваты. От анализа ниши и сайта до запуска, чистки запросов и еженедельного отчёта.</p>
+        </div>
+        <h2 class="approach__title reveal">Настраиваю рекламу, которая <span class="dim">приводит клиентов</span></h2>
+        <div class="approach__grid">
+          <article class="silk-card silk-card--a reveal">
+            <div class="silk-card__media" aria-hidden="true">
+              <svg class="silk-card__icon" viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="9"/><circle cx="24" cy="24" r="2.5" class="f"/></svg>
+            </div>
+            <h3>Цель — цена заявки</h3>
+            <p>Оплата за конверсии там, где это выгодно, и контроль стоимости каждой заявки.</p>
+          </article>
+          <article class="silk-card silk-card--b reveal">
+            <div class="silk-card__media" aria-hidden="true">
+              <svg class="silk-card__icon" viewBox="0 0 48 48"><path d="M10 14h28l-10 12v9l-8 4V26z"/></svg>
+            </div>
+            <h3>Чистый трафик</h3>
+            <p>Минус-слова и чистка запросов с первого дня, чтобы бюджет не уходил на «бесплатно» и «вакансии».</p>
+          </article>
+          <article class="silk-card silk-card--c reveal">
+            <div class="silk-card__media" aria-hidden="true">
+              <svg class="silk-card__icon" viewBox="0 0 48 48"><path d="M10 38V10M10 38h28"/><path d="M15 31l7-8 6 5 9-11"/></svg>
+            </div>
+            <h3>Отчёт каждую неделю</h3>
+            <p>Расход, заявки и цена заявки в цифрах. Кабинет и вся статистика остаются у вас.</p>
+          </article>
+        </div>
       </div>
-    </div>
+    </section>
 
     <!-- CASES -->
-    <section class="section section--dark" id="cases">
+    <section class="section section--navy" id="cases">
       <div class="container">
-        <h2 class="section__title reveal">Кейсы</h2>
-        <p class="section__lead reveal">Реальные запуски: сайт или канал клиента, задача, что сделано и цифры из рекламного кабинета.</p>
-        <div class="case-cards">
-        <article class="case-card">
-          <div class="case-media reveal">
-            <div class="case-media__bar"><i></i><i></i><i></i><span>madevelop.com</span></div>
-            <div class="case-media__screen" data-domain="madevelop.com">
-              <video class="case-media__video" src="cases/madevelop.mp4" poster="cases/madevelop.jpg" muted loop playsinline preload="none" aria-label="Прокрутка сайта madevelop.com"></video>
+        <div class="section-head reveal">
+          <p class="eyebrow">Кейсы</p>
+          <h2 class="title">Цифры из рекламного кабинета</h2>
+          <p class="section-head__lead">Реальные запуски: сайт или канал клиента, задача, что сделано и результат.</p>
+        </div>
+        <div class="cases">
+          <article class="case reveal">
+            <div class="case__media">
+              <div class="case__bar"><i></i><i></i><i></i><span>madevelop.com</span></div>
+              <div class="case__screen"><video class="case-media__video" src="cases/madevelop.mp4" poster="cases/madevelop.jpg" muted loop playsinline preload="none" aria-label="Прокрутка сайта madevelop.com"></video></div>
             </div>
-          </div>
-          <div class="case-card__info reveal">
-            <div class="case-card__head"><span class="case__tag case__tag--yellow">Яндекс Директ</span><span class="case-card__meta">Сайт веб-разработчика</span></div>
-            <h3 class="case-card__title">30 заявок в первый месяц для веб-разработчика</h3>
-            <div class="case-card__stats">
-              <div class="stat stat--yellow"><span class="stat__value">600 ₽</span><span class="stat__label">стоимость заявки</span></div>
-              <div class="stat stat--lime"><span class="stat__value">30</span><span class="stat__label">заявок за первый месяц</span></div>
-              <div class="stat stat--blue"><span class="stat__value">400 000 ₽+</span><span class="stat__label">заработал клиент при бюджете 60 000 ₽</span></div>
+            <div class="case__body">
+              <p class="case__tag">Яндекс Директ · сайт веб-разработчика</p>
+              <h3 class="case__title">30 заявок в первый месяц для веб-разработчика</h3>
+              <div class="case__stats">
+                <div><b>600 ₽</b><span>стоимость заявки</span></div>
+                <div><b>30</b><span>заявок за первый месяц</span></div>
+                <div><b>400 000 ₽+</b><span>заработал клиент при бюджете 60 000 ₽</span></div>
+              </div>
+              <p class="case__task">Поисковые кампании по услугам, цели в Метрике на каждую заявку, еженедельная чистка запросов.</p>
+              <a class="case__link" href="https://madevelop.com" target="_blank" rel="noopener">Открыть сайт ↗</a>
             </div>
-            <p class="case-card__task"><b>Задача:</b> нужны были заказы на создание сайтов по такой цене заявки, чтобы реклама окупалась с первых заказов.</p>
-            <div class="case-card__done"><h4>Что сделал</h4><ul class="case-card__chips"><li>Цели в Метрике на каждую заявку</li><li>Ключевые фразы и минус-фразы</li><li>Поисковые кампании по услугам</li><li>Объявления под каждую услугу</li><li>Еженедельная чистка запросов</li></ul></div>
-            <div class="case-card__foot"><span>Каждый рубль рекламы вернул больше 6 ₽</span><a class="case-card__link" href="https://madevelop.com" target="_blank" rel="noopener">Открыть сайт ↗</a></div>
-          </div>
-        </article>
-        <article class="case-card">
-          <div class="case-media reveal">
-            <div class="case-media__bar"><i></i><i></i><i></i><span>valorix.ru</span></div>
-            <div class="case-media__screen" data-domain="valorix.ru">
-              <video class="case-media__video" src="cases/valorix.mp4" poster="cases/valorix.jpg" muted loop playsinline preload="none" aria-label="Прокрутка сайта valorix.ru"></video>
+          </article>
+          <article class="case reveal">
+            <div class="case__media">
+              <div class="case__bar"><i></i><i></i><i></i><span>valorix.ru</span></div>
+              <div class="case__screen"><video class="case-media__video" src="cases/valorix.mp4" poster="cases/valorix.jpg" muted loop playsinline preload="none" aria-label="Прокрутка сайта valorix.ru"></video></div>
             </div>
-          </div>
-          <div class="case-card__info reveal">
-            <div class="case-card__head"><span class="case__tag case__tag--yellow">Яндекс Директ</span><span class="case-card__meta">Платформа ИИ-анализа спортивных матчей</span></div>
-            <h3 class="case-card__title">500+ регистраций в месяц по 60 ₽</h3>
-            <div class="case-card__stats">
-              <div class="stat stat--yellow"><span class="stat__value">60 ₽</span><span class="stat__label">цена регистрации</span></div>
-              <div class="stat stat--lime"><span class="stat__value">500+</span><span class="stat__label">регистраций в месяц</span></div>
-              <div class="stat stat--blue"><span class="stat__value">800 000 ₽</span><span class="stat__label">выручка при бюджете 160 000 ₽</span></div>
+            <div class="case__body">
+              <p class="case__tag">Яндекс Директ · платформа ИИ-анализа матчей</p>
+              <h3 class="case__title">500+ регистраций в месяц по 60 ₽</h3>
+              <div class="case__stats">
+                <div><b>60 ₽</b><span>цена регистрации</span></div>
+                <div><b>500+</b><span>регистраций в месяц</span></div>
+                <div><b>800 000 ₽</b><span>выручка при бюджете 160 000 ₽</span></div>
+              </div>
+              <p class="case__task">Цели на регистрацию и оплату, Поиск и РСЯ отдельно, баннеры для РСЯ, отключение пустых площадок.</p>
+              <a class="case__link" href="https://valorix.ru" target="_blank" rel="noopener">Открыть сайт ↗</a>
             </div>
-            <p class="case-card__task"><b>Задача:</b> привести на платформу людей, которые зарегистрируются и купят анализы матчей, и держать цену регистрации низкой.</p>
-            <div class="case-card__done"><h4>Что сделал</h4><ul class="case-card__chips"><li>Цели на регистрацию и оплату</li><li>Ключи по видам спорта</li><li>Поиск и РСЯ отдельно</li><li>Баннеры для РСЯ</li><li>Отключение пустых площадок</li></ul></div>
-            <div class="case-card__foot"><span>Каждый рубль рекламы вернул 5 ₽</span><a class="case-card__link" href="https://valorix.ru" target="_blank" rel="noopener">Открыть сайт ↗</a></div>
-          </div>
-        </article>
-        <article class="case-card">
-          <div class="case-media reveal">
-            <div class="case-media__bar"><i></i><i></i><i></i><span>@PumpHunterAIbot · Telegram</span></div>
-            <div class="case-media__screen" data-domain="PumpHunter AI">
-              <video class="case-media__video" src="cases/pumphunter-v2.mp4" poster="cases/pumphunter-v2.jpg" muted loop playsinline preload="none" aria-label="PumpHunter AI — Telegram-бот для поиска крипто-пампов"></video>
+          </article>
+          <article class="case reveal">
+            <div class="case__media">
+              <div class="case__bar"><i></i><i></i><i></i><span>Telegram · PumpHunter AI</span></div>
+              <div class="case__screen"><video class="case-media__video" src="cases/pumphunter-v2.mp4" poster="cases/pumphunter-v2.jpg" muted loop playsinline preload="none" aria-label="Анимация кейса PumpHunter AI"></video></div>
             </div>
-          </div>
-          <div class="case-card__info reveal">
-            <div class="case-card__head"><span class="case__tag case__tag--blue">Telegram Ads</span><span class="case-card__meta">Telegram-канал PumpHunter AI, криптовалюта</span></div>
-            <h3 class="case-card__title">Цена подписчика снизилась с 187 до 70 ₽</h3>
-            <div class="case-card__stats">
-              <div class="stat stat--yellow"><span class="stat__value stat__value--compare"><s>187</s><span class="stat__arrow" aria-hidden="true">→</span>70 ₽</span><span class="stat__label">цена подписчика: было → стало</span></div>
-              <div class="stat stat--lime"><span class="stat__value">−63%</span><span class="stat__label">к цене подписчика</span></div>
-              <div class="stat stat--blue"><span class="stat__value">×2,7</span><span class="stat__label">больше подписчиков на тот же бюджет</span></div>
+            <div class="case__body">
+              <p class="case__tag">Telegram Ads · канал про криптовалюту</p>
+              <h3 class="case__title">Цена подписчика снизилась с 187 до 70 ₽</h3>
+              <div class="case__stats">
+                <div><b>187 → 70 ₽</b><span>цена подписчика</span></div>
+                <div><b>−63%</b><span>к цене подписчика</span></div>
+                <div><b>×2,7</b><span>больше подписчиков на тот же бюджет</span></div>
+              </div>
+              <p class="case__task">Подбор каналов с нужной аудиторией, тесты объявлений, бюджет в лучшие связки, ежедневный контроль цены.</p>
             </div>
-            <p class="case-card__task"><b>Задача:</b> канал уже рекламировался в Telegram Ads, но подписчик обходился слишком дорого.</p>
-            <div class="case-card__done"><h4>Что сделал</h4><ul class="case-card__chips"><li>Подбор каналов с аудиторией</li><li>Тесты объявлений</li><li>Бюджет в лучшие связки</li><li>Ежедневный контроль цены</li></ul></div>
-            <div class="case-card__foot"><span>Найдена рабочая связка, которую можно масштабировать</span></div>
-          </div>
-        </article>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- LEAD FORM 1 -->
-    <section class="lead" id="lead-1">
-      <div class="container">
-        <div class="lead__box">
-          <div class="lead__info reveal">
-            <p class="lead__eyebrow">Бесплатный аудит</p>
-            <h2 class="lead__title">Проверю вашу рекламу бесплатно</h2>
-            <p class="lead__text">Посмотрю рекламный кабинет и сайт, найду ошибки, из-за которых вы переплачиваете за заявку, и пришлю в мессенджер, что с ними сделать.</p>
-            <ul class="lead__points">
-              <li>Конкретные ошибки и как их исправить, без воды</li>
-              <li>Рекламы ещё нет — разберу сайт и нишу и подскажу, с чего начать</li>
-              <li>Бесплатно и ни к чему не обязывает</li>
-            </ul>
-          </div>
-          <form class="lead-form reveal" novalidate>
+    <!-- LEAD 1 -->
+    <section class="lead section section--light" id="lead-1">
+      <div class="container lead__box">
+        <div class="lead__info reveal">
+          <p class="eyebrow eyebrow--dark">Бесплатный аудит</p>
+          <h2 class="title title--dark">Проверю вашу рекламу бесплатно</h2>
+          <p class="lead__text">Посмотрю рекламный кабинет и сайт, найду ошибки, из-за которых вы переплачиваете за заявку, и пришлю в мессенджер, что с ними сделать.</p>
+          <ul class="checks">
+            <li>Конкретные ошибки и как их исправить, без воды</li>
+            <li>Рекламы ещё нет — разберу сайт и нишу и подскажу, с чего начать</li>
+            <li>Бесплатно и ни к чему не обязывает</li>
+          </ul>
+        </div>
+        <form class="lead-form reveal" novalidate>
             <div class="lead-form__fields">
               <div class="lead-form__row">
                 <label class="lf-field">
@@ -224,7 +233,7 @@
               </label>
               <label class="lf-hp" aria-hidden="true">Сайт<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
               <p class="lf-error" hidden></p>
-              <button type="submit" class="btn btn--lime btn--lg lead-form__submit">Получить аудит <span aria-hidden="true">→</span></button>
+              <button type="submit" class="btn btn--navy btn--lg lead-form__submit">Получить аудит <span aria-hidden="true">→</span></button>
             </div>
             <div class="lead-form__success" hidden>
               <span class="lead-form__check" aria-hidden="true">✓</span>
@@ -232,329 +241,171 @@
               <p>Спасибо! Напишу вам в <b data-out="messenger">мессенджер</b> в ближайшее время, уточню пару деталей и пришлю разбор вашей рекламы.</p>
             </div>
           </form>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section section--light about-wrap" id="about">
+      <div class="container about">
+        <div class="about__text reveal">
+          <p class="eyebrow eyebrow--dark">Обо мне</p>
+          <h2 class="title title--dark">Андрей Пищев — <span class="dim-dark">отвечаю за рекламу лично</span></h2>
+          <p>Настраиваю Яндекс Директ и Telegram Ads для бизнеса, которому нужны заявки и продажи. Работаю сам, без менеджеров и посредников: вы общаетесь напрямую с тем, кто ведёт вашу рекламу.</p>
+          <p>Учился на разработчика и работал графическим дизайнером, поэтому сам проверяю сайт перед запуском и сам делаю баннеры для РСЯ.</p>
+          <div class="about__stats">
+            <div><b>4 года</b><span>в рекламе</span></div>
+            <div><b>Директ Про</b><span>сертификат Яндекса, профессиональный уровень</span></div>
+            <div><b>Самозанятый</b><span>работаю официально, с чеком</span></div>
+          </div>
+        </div>
+        <div class="about__media reveal">
+          <div class="about__photo"><img src="img/andrey.jpg" width="800" height="1000" alt="Андрей Пищев" loading="lazy"></div>
+          <a class="about__cert" href="#cert" data-cert>
+            <span class="cert-img"><img src="img/cert.jpg" width="620" height="877" alt="Сертификат специалиста Яндекс Директ Про, Андрей Пищев, № 322627" loading="lazy" onerror="this.remove()"><span class="cert-img__fallback">Сертификат специалиста<b>Директ Про</b>Профессиональный уровень<br>№ 322627</span></span>
+            <span class="about__cert-label">Сертификат № 322627 · активен до 28.12.27</span>
+          </a>
         </div>
       </div>
     </section>
 
     <!-- SERVICES -->
-    <section class="section section--cream" id="services">
+    <section class="section section--black" id="services">
       <div class="container">
-        <div class="scope">
-          <h3 class="scope__title reveal">Что именно я делаю<br>с вашим Директом</h3>
-          <p class="scope__lead reveal">Вы занимаетесь бизнесом, а реклама на мне: настройка, контроль бюджета и ставок, чистка лишних запросов и площадок. Разбираться в кабинете и следить за обновлениями Директа не нужно, раз в неделю вы получаете отчёт в цифрах.</p>
-
-          <div class="scope__grid">
-            <article class="scope-card scope-card--yellow reveal">
-              <span class="scope-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" class="fill"/></svg></span>
-              <h4 class="scope-card__title">Настройка кампаний</h4>
-              <ul class="scope-card__list">
-                <li>Поиск и РСЯ отдельными кампаниями</li>
-                <li>Подбор ключевых фраз и минус-фраз</li>
-                <li>Ретаргетинг на тех, кто уже был на сайте</li>
-                <li>Запуск за 3–5 рабочих дней</li>
-              </ul>
-              <p class="scope-card__result">Реклама показывается тем, кто ищет ваш товар, а не всем подряд.</p>
-            </article>
-
-            <article class="scope-card scope-card--blue reveal">
-              <span class="scope-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-4 3 3 5-6"/></svg></span>
-              <h4 class="scope-card__title">Аналитика и отчёты</h4>
-              <ul class="scope-card__list">
-                <li>Цели в Яндекс Метрике</li>
-                <li>UTM-метки на каждой ссылке</li>
-                <li>Видно, какое объявление дало заявку</li>
-                <li>Отчёт раз в неделю: расход, заявки, цена заявки</li>
-              </ul>
-              <p class="scope-card__result">Вы видите, что принёс каждый рубль, а не клики «для красоты».</p>
-            </article>
-
-            <article class="scope-card scope-card--lime reveal">
-              <span class="scope-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4v16M12 4v16M18 4v16"/><circle cx="6" cy="9" r="2" class="fill"/><circle cx="12" cy="15" r="2" class="fill"/><circle cx="18" cy="8" r="2" class="fill"/></svg></span>
-              <h4 class="scope-card__title">Ведение и оптимизация</h4>
-              <ul class="scope-card__list">
-                <li>Контроль ставок и бюджета</li>
-                <li>Чистка запросов и площадок РСЯ</li>
-                <li>Тесты объявлений и гипотез</li>
-                <li>Бюджет переношу в кампании, которые дают заявки</li>
-              </ul>
-              <p class="scope-card__result">Цена заявки снижается месяц к месяцу, а не замирает после запуска.</p>
-            </article>
-
-            <article class="scope-card scope-card--coral reveal">
-              <span class="scope-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6" class="fill"/><path d="M4 16l5-4 4 3 3-2 4 3"/></svg></span>
-              <h4 class="scope-card__title">Объявления и баннеры</h4>
-              <ul class="scope-card__list">
-                <li>Заголовки и тексты с вашим преимуществом</li>
-                <li>Быстрые ссылки и уточнения</li>
-                <li>Баннеры для РСЯ делаю сам, без дизайнера</li>
-                <li>Тестирую несколько вариантов</li>
-              </ul>
-              <p class="scope-card__result">На объявление кликает покупатель, а не случайный зевака.</p>
-            </article>
-          </div>
+        <div class="section-head reveal">
+          <p class="eyebrow">Что входит в работу</p>
+          <h2 class="title">Вы занимаетесь бизнесом, <span class="dim">реклама на мне</span></h2>
         </div>
-      </div>
-    </section>
-
-    <!-- WHY -->
-    <section class="section section--dark" id="why">
-      <div class="container">
-        <h2 class="section__title reveal">Почему со мной<br><span class="accent-lime">удобно</span></h2>
-        <div class="why">
-          <div class="why__item reveal">
-            <h3>Считаю деньги, а не клики</h3>
-            <p>Главная метрика — стоимость заявки и продажи. Охваты и CTR важны только тогда, когда приносят клиентов.</p>
-          </div>
-          <div class="why__item reveal">
-            <h3>Прозрачная отчётность</h3>
-            <p>Регулярно показываю, сколько потрачено, сколько пришло заявок и что я меняю дальше.</p>
-          </div>
-          <div class="why__item reveal">
-            <h3>Связь в мессенджере</h3>
-            <p>Без бюрократии и долгих созвонов: общаемся в WhatsApp или Telegram, как вам удобнее.</p>
-          </div>
-          <div class="why__item reveal">
-            <h3>Тестирую гипотезы</h3>
-            <p>Запускаю несколько связок «аудитория + креатив + оффер» и оставляю только работающие.</p>
-          </div>
+        <div class="services">
+          <article class="service reveal">
+            <span class="service__num">/01</span>
+            <h3>Настройка кампаний</h3>
+            <ul><li>Поиск и РСЯ отдельными кампаниями</li><li>Ключевые фразы и минус-фразы</li><li>Ретаргетинг на тех, кто был на сайте</li><li>Запуск за 3–5 рабочих дней</li></ul>
+          </article>
+          <article class="service reveal">
+            <span class="service__num">/02</span>
+            <h3>Аналитика и отчёты</h3>
+            <ul><li>Цели в Яндекс Метрике</li><li>UTM-метки на каждой ссылке</li><li>Видно, какое объявление дало заявку</li><li>Отчёт раз в неделю</li></ul>
+          </article>
+          <article class="service reveal">
+            <span class="service__num">/03</span>
+            <h3>Ведение и оптимизация</h3>
+            <ul><li>Контроль ставок и бюджета</li><li>Чистка запросов и площадок РСЯ</li><li>Тесты объявлений и гипотез</li><li>Бюджет — в то, что даёт заявки</li></ul>
+          </article>
+          <article class="service reveal">
+            <span class="service__num">/04</span>
+            <h3>Объявления и баннеры</h3>
+            <ul><li>Тексты с вашим преимуществом</li><li>Быстрые ссылки и уточнения</li><li>Баннеры для РСЯ делаю сам</li><li>Несколько вариантов для теста</li></ul>
+          </article>
         </div>
-      </div>
-    </section>
-
-    <!-- PROCESS -->
-    <section class="section section--cream" id="process">
-      <div class="container">
-        <h2 class="section__title reveal">Как я работаю</h2>
-        <ol class="steps">
-          <li class="step reveal">
-            <span class="step__num">1</span>
-            <div><h3>Бесплатный аудит</h3><p>Разбираю вашу текущую рекламу или сайт, показываю ошибки и точки роста. Обсуждаем цели и бюджет.</p></div>
-          </li>
-          <li class="step reveal">
-            <span class="step__num">2</span>
-            <div><h3>Анализ и стратегия</h3><p>Изучаю нишу, конкурентов и аудиторию. Предлагаю площадки и план запуска.</p></div>
-          </li>
-          <li class="step reveal">
-            <span class="step__num">3</span>
-            <div><h3>Настройка</h3><p>Ставлю аналитику, готовлю объявления и креативы, собираю кампании.</p></div>
-          </li>
-          <li class="step reveal">
-            <span class="step__num">4</span>
-            <div><h3>Запуск и тесты</h3><p>Запускаю рекламу, отслеживаю первые результаты, отключаю неэффективное.</p></div>
-          </li>
-          <li class="step reveal">
-            <span class="step__num">5</span>
-            <div><h3>Оптимизация и рост</h3><p>Снижаю стоимость заявки и масштабирую то, что работает лучше всего.</p></div>
-          </li>
-        </ol>
       </div>
     </section>
 
     <!-- PRICES -->
-    <section class="section section--dark prices" id="prices">
+    <section class="section section--light" id="prices">
       <div class="container">
-        <div class="prices__head">
-          <h2 class="section__title reveal">Цены</h2>
-          <div class="prices__logos reveal">
-            <span class="platform-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#FFCC00"/><path d="M13.3 6.2h-1.5c-2.3 0-3.7 1.3-3.7 3.4 0 1.7.8 2.7 2.3 3.7L8 17.8h1.9l2.3-4.1h1.1v4.1H15V6.2h-1.7zm0 6.2h-1c-1.4 0-2.2-.9-2.2-2.6 0-1.8.9-2.5 2.2-2.5h1z" fill="#250404"/></svg>Яндекс Директ</span>
-            <span class="platform-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2AABEE"/><path d="M5.4 11.7l11.1-4.3c.5-.2 1 .1.8.9l-1.9 8.9c-.1.6-.5.8-1 .5l-2.9-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-3 5.4-4.9c.2-.2 0-.3-.3-.1l-6.7 4.2-2.9-.9c-.6-.2-.6-.6.2-.8z" fill="#fff"/></svg>Telegram Ads</span>
+        <div class="prices-head reveal">
+          <div>
+            <p class="eyebrow eyebrow--dark">Тарифы</p>
+            <h2 class="title title--dark">Выберите удобный формат</h2>
+            <p class="prices-head__lead">Цена одинаковая для Яндекс Директа и Telegram Ads. Рекламный бюджет оплачивается площадке отдельно.</p>
           </div>
+          <div class="prices-head__silk" aria-hidden="true"></div>
         </div>
-        <p class="section__lead reveal">Цена одинаковая для Яндекс Директа и Telegram Ads. Рекламный бюджет оплачивается площадке отдельно.</p>
-
-        <div class="price-free reveal">
-          <div class="price-free__value">0&nbsp;₽</div>
-          <div class="price-free__text">
-            <h3>Аудит вашей рекламы</h3>
-            <p>С него начинается любая работа: разберу кабинет или сайт и покажу, где теряются деньги. Решение о тарифе — уже после.</p>
-          </div>
-          <a href="#lead-2" class="btn btn--lime btn--lg" data-lead>Хочу аудит</a>
-        </div>
-
-        <div class="plans">
-          <article class="plan plan--light reveal">
-            <div class="plan__head"><h3 class="plan__title">Настройка</h3><span class="plan__badge">разово</span></div>
-            <p class="plan__price"><small>от</small>15 000<span>₽</span></p>
-            <ul class="plan__list">
-              <li>Анализ ниши, конкурентов и сайта</li>
-              <li>Ключевые фразы и минус-фразы или подбор каналов в Telegram</li>
-              <li>Объявления для поиска и РСЯ, баннеры делаю сам</li>
-              <li>Цели в Яндекс Метрике и UTM-метки</li>
-              <li>Стратегия и стартовые ставки под ваш бюджет</li>
-              <li>Проверка посадочной страницы перед запуском</li>
-            </ul>
-            <p class="plan__term">Срок: <b>3–5 рабочих дней</b></p>
-            <a href="#lead-2" class="btn btn--dark btn--lg plan__btn" data-lead>Обсудить задачу</a>
+        <div class="prices">
+          <article class="price price--audit reveal">
+            <p class="price__name">Аудит <small>бесплатно</small></p>
+            <p class="price__desc">С него начинается любая работа: разберу кабинет или сайт и покажу, где теряются деньги.</p>
+            <ul class="checks checks--sm"><li>Ошибки в кампаниях и на сайте</li><li>Что исправить в первую очередь</li><li>Ни к чему не обязывает</li></ul>
+            <p class="price__value">0 ₽</p>
+            <a href="#lead-1" class="btn btn--navy" data-lead>Хочу аудит <span aria-hidden="true">→</span></a>
           </article>
-
-          <article class="plan plan--dark reveal">
-            <div class="plan__head"><h3 class="plan__title">Ведение</h3><span class="plan__badge">в месяц</span></div>
-            <p class="plan__price"><small>от</small>20 000<span>₽</span><em>/мес</em></p>
-            <ul class="plan__list">
-              <li>Контроль ставок и бюджета</li>
-              <li>Чистка запросов, минус-фраз и площадок</li>
-              <li>Тесты новых объявлений и баннеров</li>
-              <li>Контроль цены заявки</li>
-              <li>Перенос бюджета в то, что приносит заявки</li>
-              <li>Отчёт каждую неделю: расход, заявки, цена заявки</li>
-            </ul>
-            <p class="plan__term">Связь в WhatsApp или Telegram</p>
-            <a href="#lead-2" class="btn btn--lime btn--lg plan__btn" data-lead>Обсудить задачу</a>
+          <article class="price reveal">
+            <p class="price__name">Настройка <small>разово</small></p>
+            <p class="price__desc">Для тех, кто хочет запустить рекламу правильно с первого дня.</p>
+            <ul class="checks checks--sm"><li>Анализ ниши, конкурентов и сайта</li><li>Ключевые фразы и минус-фразы</li><li>Объявления и баннеры</li><li>Цели в Метрике и UTM-метки</li><li>Срок: 3–5 рабочих дней</li></ul>
+            <p class="price__value"><small>от</small> 15 000 ₽</p>
+            <a href="#lead-2" class="btn btn--navy" data-lead>Выбрать <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="price reveal">
+            <p class="price__name">Ведение <small>в месяц</small></p>
+            <p class="price__desc">Для тех, кто хочет, чтобы цена заявки снижалась месяц к месяцу.</p>
+            <ul class="checks checks--sm"><li>Контроль ставок и бюджета</li><li>Чистка запросов и площадок</li><li>Тесты объявлений</li><li>Отчёт каждую неделю</li><li>Связь в WhatsApp или Telegram</li></ul>
+            <p class="price__value"><small>от</small> 20 000 ₽<small>/мес</small></p>
+            <a href="#lead-2" class="btn btn--navy" data-lead>Выбрать <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="price price--best reveal">
+            <span class="price__badge">Выгоднее всего</span>
+            <p class="price__name">Комплекс <small>настройка + месяц ведения</small></p>
+            <p class="price__desc">Один специалист от запуска до первых заявок. Настройка выходит на треть дешевле.</p>
+            <ul class="checks checks--sm"><li>Всё из тарифа «Настройка»</li><li>Первый месяц ведения</li><li>Отчёт каждую неделю</li></ul>
+            <p class="price__value"><s>35 000 ₽</s> <small>от</small> 30 000 ₽</p>
+            <a href="#lead-2" class="btn btn--white" data-lead>Хочу комплекс <span aria-hidden="true">→</span></a>
           </article>
         </div>
-
-        <article class="combo reveal">
-          <div class="combo__sticker" aria-hidden="true"><b>−5 000</b>рублей</div>
-          <div class="combo__main">
-            <div class="combo__tags">
-              <span class="combo__badge">Выгоднее всего</span>
-              <span class="combo__hint">Яндекс Директ или Telegram Ads</span>
-            </div>
-            <h3 class="combo__title">Комплекс <span>настройка + ведение</span></h3>
-            <div class="combo__math">
-              <span class="combo__chip">Настройка <b>15 000 ₽</b></span>
-              <i>+</i>
-              <span class="combo__chip">Месяц ведения <b>20 000 ₽</b></span>
-              <i>=</i>
-              <s>35 000 ₽</s>
-            </div>
-            <ul class="combo__list">
-              <li>Всё из тарифа «Настройка»</li>
-              <li>Первый месяц ведения: ставки, чистка запросов, тесты объявлений</li>
-              <li>Отчёт каждую неделю: расход, заявки, цена заявки</li>
-              <li>Один специалист от запуска до первых заявок</li>
-            </ul>
-          </div>
-          <div class="combo__side">
-            <p class="combo__old">35 000 ₽</p>
-            <p class="combo__price"><small>от</small>30 000<span>₽</span></p>
-            <p class="combo__save">Настройка выходит <b>10 000 ₽</b> вместо 15 000 ₽ — на треть дешевле</p>
-            <a href="#lead-2" class="btn btn--lg combo__btn" data-lead>Хочу комплекс</a>
-            <p class="combo__after">Дальше ведение — 20 000 ₽/мес</p>
-          </div>
-        </article>
-
-        <div class="price-terms">
-          <div class="price-term reveal"><b>Бюджет отдельно</b>Рекламный бюджет оплачивается напрямую площадке и не входит в стоимость моей работы.</div>
-          <div class="price-term reveal"><b>Кабинет ваш</b>Кампании создаются в вашем аккаунте, все данные и история остаются у вас.</div>
+        <div class="prices-notes reveal">
+          <p><b>Бюджет отдельно.</b> Рекламный бюджет оплачивается напрямую площадке и не входит в стоимость моей работы.</p>
+          <p><b>Кабинет ваш.</b> Кампании создаются в вашем аккаунте, все данные и история остаются у вас.</p>
         </div>
       </div>
     </section>
 
-    <!-- LEAD FORM 2 -->
-    <section class="lead" id="lead-2">
+    <!-- STEPS -->
+    <section class="section section--navy" id="steps">
       <div class="container">
-        <div class="lead__box">
-          <div class="lead__info reveal">
-            <p class="lead__eyebrow">Заявка</p>
-            <h2 class="lead__title">Посчитаю стоимость под вашу задачу</h2>
-            <p class="lead__text">Цена зависит от ниши и объёма работы. Оставьте заявку, и я назову точную стоимость настройки и ведения.</p>
-            <ul class="lead__points">
-              <li>Начнём с бесплатного аудита вашей рекламы</li>
-              <li>Скажу, какой тариф вам подойдёт и окупится ли комплекс</li>
-              <li>Рекламный кабинет и данные остаются у вас</li>
-            </ul>
-          </div>
-          <form class="lead-form reveal" novalidate>
-            <div class="lead-form__fields">
-              <div class="lead-form__row">
-                <label class="lf-field">
-                  <span class="lf-label">Имя</span>
-                  <input type="text" name="name" autocomplete="name" placeholder="Как к вам обращаться" required>
-                </label>
-                <label class="lf-field">
-                  <span class="lf-label">Телефон</span>
-                  <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 (900) 000-00-00" required>
-                </label>
-              </div>
-              <fieldset class="lf-field">
-                <legend class="lf-label">Планируемый рекламный бюджет в месяц</legend>
-                <div class="lf-chips">
-                  <label class="lf-chip"><input type="radio" name="budget" value="до 30 000 ₽"><span>до 30 000 ₽</span></label>
-                  <label class="lf-chip"><input type="radio" name="budget" value="30–100 тыс. ₽"><span>30–100 тыс. ₽</span></label>
-                  <label class="lf-chip"><input type="radio" name="budget" value="100–300 тыс. ₽"><span>100–300 тыс. ₽</span></label>
-                  <label class="lf-chip"><input type="radio" name="budget" value="больше 300 тыс. ₽"><span>больше 300 тыс. ₽</span></label>
-                </div>
-              </fieldset>
-              <fieldset class="lf-field">
-                <legend class="lf-label">Где вам написать?</legend>
-                <div class="lf-chips">
-                  <label class="lf-chip lf-chip--wa"><input type="radio" name="messenger" value="WhatsApp"><span><svg class="lf-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#25D366"/><path d="M12 5.2a6.8 6.8 0 0 0-5.85 10.27L5.3 18.7l3.33-.84A6.8 6.8 0 1 0 12 5.2z" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.6 8.6c.2-.4.4-.4.6-.4h.4c.1 0 .3 0 .4.3l.6 1.4c0 .1.1.3 0 .4l-.3.5-.3.3c-.1.1-.2.2-.1.4.4.7.9 1.3 1.5 1.7.3.2.6.4 1 .5.1.1.3 0 .4-.1l.5-.6c.1-.2.3-.2.4-.1l1.3.6c.2.1.3.2.3.3 0 .4-.1.9-.5 1.2-.4.3-.9.5-1.5.4-1.4-.3-2.6-1.1-3.5-2.1-.6-.7-1.2-1.5-1.4-2.4-.1-.6.1-1.3.6-1.8z" fill="#fff"/></svg>WhatsApp</span></label>
-                  <label class="lf-chip lf-chip--tg"><input type="radio" name="messenger" value="Telegram"><span><svg class="lf-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2AABEE"/><path d="M5.4 11.7l11.1-4.3c.5-.2 1 .1.8.9l-1.9 8.9c-.1.6-.5.8-1 .5l-2.9-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-3 5.4-4.9c.2-.2 0-.3-.3-.1l-6.7 4.2-2.9-.9c-.6-.2-.6-.6.2-.8z" fill="#fff"/></svg>Telegram</span></label>
-                </div>
-              </fieldset>
-              <label class="lf-consent">
-                <input type="checkbox" name="consent" required>
-                <span>Соглашаюсь на обработку персональных данных по <a href="privacy.html" target="_blank" rel="noopener">политике конфиденциальности</a></span>
-              </label>
-              <label class="lf-hp" aria-hidden="true">Сайт<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-              <p class="lf-error" hidden></p>
-              <button type="submit" class="btn btn--lime btn--lg lead-form__submit">Отправить заявку <span aria-hidden="true">→</span></button>
-            </div>
-            <div class="lead-form__success" hidden>
-              <span class="lead-form__check" aria-hidden="true">✓</span>
-              <h3>Заявка отправлена</h3>
-              <p>Спасибо! Напишу вам в <b data-out="messenger">мессенджер</b> в ближайшее время, задам пару вопросов и назову цену и срок.</p>
-            </div>
-          </form>
+        <div class="section-head reveal">
+          <p class="eyebrow">Этапы работы</p>
+          <h2 class="title">Как мы будем работать</h2>
         </div>
+        <ol class="steps">
+          <li class="step reveal"><span class="step__num">01</span><div><h3>Аудит и знакомство</h3><p>Разбираю вашу рекламу или сайт, показываю ошибки и точки роста. Обсуждаем цели и бюджет.</p></div></li>
+          <li class="step reveal"><span class="step__num">02</span><div><h3>Анализ и стратегия</h3><p>Изучаю нишу, конкурентов и спрос. Предлагаю площадки, кампании и план запуска.</p></div></li>
+          <li class="step reveal"><span class="step__num">03</span><div><h3>Настройка и запуск</h3><p>Ставлю цели в Метрике, готовлю объявления и баннеры, собираю кампании и запускаю.</p></div></li>
+          <li class="step reveal"><span class="step__num">04</span><div><h3>Оптимизация и рост</h3><p>Чищу запросы, отключаю неэффективное, снижаю цену заявки и масштабирую то, что работает.</p></div></li>
+        </ol>
       </div>
     </section>
 
-    <div class="marquee marquee--alt" aria-hidden="true">
-      <div class="marquee__track">
-        <span>Яндекс Директ</span><i></i><span>Telegram Ads</span><i></i><span>Бесплатный аудит</span><i></i><span>Заявки, а не клики</span><i></i>
-        <span>Яндекс Директ</span><i></i><span>Telegram Ads</span><i></i><span>Бесплатный аудит</span><i></i><span>Заявки, а не клики</span><i></i>
+    <!-- CTA -->
+    <section class="cta">
+      <div class="container cta__inner">
+        <div class="cta__text reveal">
+          <h2 class="title">Не знаете, <br>с чего начать?</h2>
+          <p>Оставьте заявку: разберу вашу рекламу или сайт, скажу, что исправить, и подберу формат работы.</p>
+          <a href="#lead-1" class="btn btn--white btn--lg" data-lead>Записаться на аудит <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="cta__photo reveal" aria-hidden="true"><img src="img/andrey.jpg" width="800" height="1000" alt="" loading="lazy"></div>
       </div>
-    </div>
+    </section>
 
     <!-- FAQ -->
-    <section class="section section--cream" id="faq">
-      <div class="container container--narrow">
-        <h2 class="section__title reveal">Частые вопросы</h2>
-        <div class="faq">
-          <details class="faq__item reveal">
-            <summary>Что входит в бесплатный аудит?</summary>
-            <p>Смотрю рекламный кабинет: ключевые фразы, минус-слова, поисковые запросы, площадки РСЯ, объявления, стратегию и цели в Метрике. Плюс сайт — понятен ли оффер и удобно ли оставить заявку. Присылаю список ошибок и что с ними сделать. Если рекламы ещё нет, разбираю сайт и нишу и подсказываю, с чего начать. Аудит ни к чему не обязывает: можете исправить всё сами.</p>
-          </details>
-          <details class="faq__item reveal">
-            <summary>Какой рекламный бюджет нужен для старта?</summary>
-            <p>Рекомендую стартовать с таких сумм: Яндекс Директ и Telegram Ads — от 10 000 ₽ на тест. Это деньги, которые идут напрямую площадке за показы рекламы, оплата моей работы считается отдельно. Точную сумму подберём под вашу нишу и цели.</p>
-          </details>
-          <details class="faq__item reveal">
-            <summary>Какую площадку выбрать?</summary>
-            <p>Яндекс Директ подходит, когда ваш товар или услугу уже ищут. Telegram Ads — для продвижения каналов, ботов и онлайн-продуктов. Помогу выбрать на первой консультации.</p>
-          </details>
-          <details class="faq__item reveal">
-            <summary>Когда будут первые заявки?</summary>
-            <p>Обычно первые обращения приходят в первые дни после запуска. Стабильный результат и оптимальная цена заявки появляются после 2–4 недель тестов и оптимизации.</p>
-          </details>
-          <details class="faq__item reveal">
-            <summary>Как вы отчитываетесь о работе?</summary>
-            <p>Регулярно присылаю отчёт: расходы, количество заявок, их стоимость и план дальнейших действий.</p>
-          </details>
-          <details class="faq__item reveal">
-            <summary>Рекламный кабинет будет моим?</summary>
-            <p>Да. Кампании создаются в вашем аккаунте, все данные и история остаются у вас.</p>
-          </details>
+    <section class="section section--black" id="faq">
+      <div class="container faq">
+        <h2 class="title reveal">Часто задаваемые вопросы</h2>
+        <div class="faq__list">
+          <details class="faq__item reveal" open><summary>Что входит в бесплатный аудит?</summary><p>Смотрю рекламный кабинет: ключевые фразы, минус-слова, поисковые запросы, площадки РСЯ, объявления, стратегию и цели в Метрике. Плюс сайт — понятен ли оффер и удобно ли оставить заявку. Присылаю список ошибок и что с ними сделать. Если рекламы ещё нет, разбираю сайт и нишу. Аудит ни к чему не обязывает.</p></details>
+          <details class="faq__item reveal"><summary>Какой рекламный бюджет нужен для старта?</summary><p>Для теста в Яндекс Директе и Telegram Ads — от 10 000 ₽. Эти деньги идут напрямую площадке за показы рекламы, оплата моей работы считается отдельно. Точную сумму подберём под вашу нишу.</p></details>
+          <details class="faq__item reveal"><summary>Какую площадку выбрать?</summary><p>Яндекс Директ подходит, когда ваш товар или услугу уже ищут. Telegram Ads — для продвижения каналов, ботов и онлайн-продуктов. Помогу выбрать на аудите.</p></details>
+          <details class="faq__item reveal"><summary>Когда будут первые заявки?</summary><p>Обычно первые обращения приходят в первые дни после запуска. Стабильная цена заявки появляется после 2–4 недель тестов и оптимизации.</p></details>
+          <details class="faq__item reveal"><summary>Как вы отчитываетесь о работе?</summary><p>Раз в неделю присылаю отчёт: расход, количество заявок, их стоимость и что меняю дальше.</p></details>
+          <details class="faq__item reveal"><summary>Рекламный кабинет будет моим?</summary><p>Да. Кампании создаются в вашем аккаунте, все данные и история остаются у вас.</p></details>
         </div>
       </div>
     </section>
 
-    <!-- LEAD FORM 3 -->
-    <section class="lead lead--lime" id="lead-3">
-      <div class="container">
-        <div class="lead__box">
-          <div class="lead__info reveal">
-            <p class="lead__eyebrow">Бесплатный аудит</p>
-            <h2 class="lead__title">Начнём с бесплатного аудита?</h2>
-            <p class="lead__text">Оставьте контакты: разберу вашу рекламу или сайт и предложу, как получать заявки из Яндекс Директа и Telegram Ads.</p>
-            <ul class="lead__points">
-              <li>Бесплатно и ни к чему не обязывает</li>
-              <li>Рекламный кабинет и данные остаются у вас</li>
-            </ul>
-          </div>
-          <form class="lead-form reveal" novalidate>
+    <!-- LEAD 2 -->
+    <section class="lead section section--light" id="lead-2">
+      <div class="container lead__box">
+        <div class="lead__info reveal">
+          <p class="eyebrow eyebrow--dark">Заявка</p>
+          <h2 class="title title--dark">Посчитаю стоимость под вашу задачу</h2>
+          <p class="lead__text">Цена зависит от ниши и объёма работы. Оставьте заявку, и я назову точную стоимость настройки и ведения.</p>
+          <ul class="checks">
+            <li>Начнём с бесплатного аудита вашей рекламы</li>
+            <li>Скажу, какой тариф подойдёт и окупится ли комплекс</li>
+            <li>Рекламный кабинет и данные остаются у вас</li>
+          </ul>
+        </div>
+        <form class="lead-form reveal" novalidate>
             <div class="lead-form__fields">
               <div class="lead-form__row">
                 <label class="lf-field">
@@ -588,7 +439,7 @@
               </label>
               <label class="lf-hp" aria-hidden="true">Сайт<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
               <p class="lf-error" hidden></p>
-              <button type="submit" class="btn btn--lime btn--lg lead-form__submit">Получить аудит <span aria-hidden="true">→</span></button>
+              <button type="submit" class="btn btn--navy btn--lg lead-form__submit">Отправить заявку <span aria-hidden="true">→</span></button>
             </div>
             <div class="lead-form__success" hidden>
               <span class="lead-form__check" aria-hidden="true">✓</span>
@@ -596,7 +447,6 @@
               <p>Спасибо! Напишу вам в <b data-out="messenger">мессенджер</b> в ближайшее время, задам пару вопросов и назову цену и срок.</p>
             </div>
           </form>
-        </div>
       </div>
     </section>
 
@@ -604,19 +454,31 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <div>
-        <a href="#top" class="logo logo--light">
-          <span class="logo__mark" aria-hidden="true"></span>
-          <span class="logo__text">Андрей<small>таргетолог</small></span>
-        </a>
+      <div class="footer__brand">
+        <a href="#top" class="logo"><span class="logo__mark" aria-hidden="true"></span><span class="logo__text">Андрей Пищев<small>директолог</small></span></a>
+        <p>Настройка и ведение рекламы в Яндекс Директе и Telegram Ads.</p>
       </div>
-      <div class="footer__right">
-        <a href="privacy.html">Политика конфиденциальности</a>
-        <span>© <span id="year">2026</span> Андрей</span>
+      <nav class="footer__nav" aria-label="Навигация">
+        <p>Навигация</p>
+        <a href="#cases">Кейсы</a><a href="#about">Обо мне</a><a href="#prices">Тарифы</a><a href="#steps">Этапы</a><a href="#faq">Вопросы</a>
+      </nav>
+      <div class="footer__contact">
+        <p>Связаться</p>
+        <span>Оставьте заявку на сайте — напишу вам в WhatsApp или Telegram.</span>
+        <a href="#lead-2" class="btn btn--white btn--sm" data-lead>Оставить заявку <span aria-hidden="true">→</span></a>
       </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© <span id="year">2026</span> Андрей Пищев</span>
+      <a href="privacy.html">Политика конфиденциальности</a>
     </div>
   </footer>
 
-  <script src="index.js?v=15"></script>
+  <div class="cert-modal" id="cert" hidden>
+    <button class="cert-modal__close" type="button" aria-label="Закрыть">×</button>
+    <span class="cert-img cert-img--big"><img src="img/cert.jpg" width="620" height="877" alt="Сертификат специалиста Яндекс Директ Про" loading="lazy" onerror="this.remove()"><span class="cert-img__fallback">Сертификат специалиста<b>Директ Про</b>Профессиональный уровень<br>№ 322627</span></span>
+  </div>
+
+  <script src="index.js?v=20"></script>
 </body>
 </html>
