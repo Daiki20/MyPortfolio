@@ -329,13 +329,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* Services */
 .services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.service { padding: 28px 24px; border-radius: var(--radius); border: 1px solid var(--line); background: linear-gradient(170deg, rgba(61, 85, 255, .1), rgba(255, 255, 255, .02)); display: grid; gap: 16px; align-content: start; transition: border-color .25s, transform .25s; }
-.service:hover { border-color: rgba(142, 160, 255, .45); transform: translateY(-4px); }
-.service__num { font-size: 13px; color: var(--blue-soft); }
+.service { position: relative; overflow: hidden; isolation: isolate; padding: 30px 26px 32px; border-radius: var(--radius); border: 1px solid rgba(142, 160, 255, .28); background: url(img/silk.svg) 30% 45% / 230% no-repeat, #0a1880; display: grid; gap: 16px; align-content: start; transition: border-color .25s, transform .25s; }
+.service::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(4, 8, 40, .05) 0%, rgba(4, 8, 40, .35) 55%, rgba(4, 8, 40, .6) 100%); }
+.service:nth-child(2) { background-position: 65% 30%; }
+.service:nth-child(3) { background-position: 15% 75%; background-size: 260%; }
+.service:nth-child(4) { background-position: 85% 60%; background-size: 250%; }
+.service:hover { border-color: rgba(200, 210, 255, .7); transform: translateY(-4px); }
+.service__num { font-size: 13px; color: rgba(255, 255, 255, .8); }
 .service h3 { font-size: 20px; font-weight: 600; }
 .service ul { display: grid; gap: 8px; }
-.service li { font-size: 14.5px; color: var(--muted); padding-left: 16px; position: relative; }
-.service li::before { content: ''; position: absolute; left: 0; top: 10px; width: 6px; height: 1px; background: var(--blue-soft); }
+.service li { font-size: 14.5px; color: rgba(255, 255, 255, .88); padding-left: 16px; position: relative; }
+.service li::before { content: ''; position: absolute; left: 0; top: 10px; width: 6px; height: 1px; background: #fff; }
 
 /* Prices */
 .prices-head { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; margin-bottom: 48px; }
