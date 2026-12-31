@@ -1,3 +1,31 @@
+// Smooth inertial scrolling (Lenis)
+let lenis = null;
+const HEADER_OFFSET = -72;
+if (window.Lenis && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  lenis = new window.Lenis({
+    duration: 1.2,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+    wheelMultiplier: 0.9,
+  });
+  const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); };
+  requestAnimationFrame(raf);
+}
+const smoothTo = (target) => {
+  if (lenis) lenis.scrollTo(target, { offset: target === 0 ? 0 : HEADER_OFFSET });
+  else if (target === 0) window.scrollTo({ top: 0, behavior: 'smooth' });
+  else target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+document.querySelectorAll('a[href^="#"]:not([data-lead]):not([data-cert])').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    const id = link.getAttribute('href');
+    if (id === '#' ) return;
+    if (id === '#top') { event.preventDefault(); smoothTo(0); return; }
+    const target = document.querySelector(id);
+    if (target) { event.preventDefault(); smoothTo(target); }
+  });
+});
+
 // Mobile menu
 const burger = document.getElementById('burger');
 const nav = document.getElementById('nav');
@@ -31,6 +59,7 @@ if ('IntersectionObserver' in window) {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add('is-visible');
+        setTimeout(() => entry.target.classList.add('is-done'), 1300);
         observer.unobserve(entry.target);
       }
     });
@@ -141,7 +170,7 @@ document.querySelectorAll('[data-lead]').forEach((link) => {
     const fromY = link.getBoundingClientRect().top + window.scrollY;
     const byHref = leadSections.find((sec) => `#${sec.id}` === link.getAttribute('href'));
     const target = byHref || leadSections.find((sec) => sec.offsetTop > fromY + 40) || leadSections[leadSections.length - 1];
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    smoothTo(target);
     const box = target.querySelector('.lead-form');
     box.classList.remove('is-flash'); void box.offsetWidth; box.classList.add('is-flash');
     if (typeof nav !== 'undefined' && nav) { nav.classList.remove('is-open'); burger.setAttribute('aria-expanded', 'false'); header.classList.remove('menu-open'); }
@@ -238,41 +267,17 @@ faqItems.forEach((item) => {
 // Certificate viewer
 const certModal = document.getElementById('cert');
 if (certModal) {
-  const close = () => { certModal.hidden = true; document.body.style.overflow = ''; };
+  const close = () => { certModal.hidden = true; document.body.style.overflow = ''; if (lenis) lenis.start(); };
   document.querySelectorAll('[data-cert]').forEach((link) => {
     link.addEventListener('click', (event) => {
       event.preventDefault();
       certModal.hidden = false;
       document.body.style.overflow = 'hidden';
+      if (lenis) lenis.stop();
     });
   });
   certModal.addEventListener('click', (event) => { if (event.target === certModal || event.target.closest('.cert-modal__close')) close(); });
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !certModal.hidden) close(); });
-}
-
-// Messengers: WhatsApp number in international format, digits only (e.g. 79001234567)
-const WHATSAPP_NUMBER = '';
-document.querySelectorAll('[data-contact="wa"]').forEach((link) => {
-  if (!WHATSAPP_NUMBER) return;
-  link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Здравствуйте! Хочу задать вопрос по рекламе')}`;
-  link.hidden = false;
-});
-document.querySelectorAll('[data-contact]').forEach((link) => {
-  link.addEventListener('click', () => goal(link.dataset.contact === 'wa' ? 'wa_click' : 'tg_click'));
-});
-
-// Floating "write me" button
-const fabBtn = document.getElementById('fab-btn');
-const fabMenu = document.getElementById('fab-menu');
-if (fabBtn && fabMenu) {
-  fabBtn.addEventListener('click', () => {
-    const open = fabMenu.hidden;
-    fabMenu.hidden = !open;
-    fabBtn.setAttribute('aria-expanded', String(open));
-  });
-  document.addEventListener('click', (event) => {
-    if (!event.target.closest('#fab')) { fabMenu.hidden = true; fabBtn.setAttribute('aria-expanded', 'false'); }
-  });
 }
 
 // Current year
