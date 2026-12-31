@@ -250,5 +250,30 @@ if (certModal) {
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !certModal.hidden) close(); });
 }
 
+// Messengers: WhatsApp number in international format, digits only (e.g. 79001234567)
+const WHATSAPP_NUMBER = '';
+document.querySelectorAll('[data-contact="wa"]').forEach((link) => {
+  if (!WHATSAPP_NUMBER) return;
+  link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Здравствуйте! Хочу задать вопрос по рекламе')}`;
+  link.hidden = false;
+});
+document.querySelectorAll('[data-contact]').forEach((link) => {
+  link.addEventListener('click', () => goal(link.dataset.contact === 'wa' ? 'wa_click' : 'tg_click'));
+});
+
+// Floating "write me" button
+const fabBtn = document.getElementById('fab-btn');
+const fabMenu = document.getElementById('fab-menu');
+if (fabBtn && fabMenu) {
+  fabBtn.addEventListener('click', () => {
+    const open = fabMenu.hidden;
+    fabMenu.hidden = !open;
+    fabBtn.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('#fab')) { fabMenu.hidden = true; fabBtn.setAttribute('aria-expanded', 'false'); }
+  });
+}
+
 // Current year
 document.getElementById('year').textContent = new Date().getFullYear();
